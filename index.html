@@ -1,0 +1,3885 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="cream">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub · trial vers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM & 6 SWITCHABLE THEMES
+       ============================================================ */
+    :root {
+      --font: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 1. Paper Cream (Default - Warm minimalist inspired by StudyHub) */
+    html[data-theme="cream"] {
+      --bg-base: #f2f0e9;
+      --bg-grad: linear-gradient(180deg, #f8f6f2 0%, #efece4 100%);
+      --bg-glow: radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0) 42%),
+                 radial-gradient(circle at 88% 12%, rgba(254, 240, 200, 0.38), transparent 36%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-muted: #f4f2ec;
+      --surface-hover: #ebe8df;
+      --sidebar-bg: rgba(255, 255, 255, 0.68);
+      --border: rgba(30, 30, 28, 0.08);
+      --border-strong: rgba(30, 30, 28, 0.16);
+      --shadow: 0 18px 44px rgba(74, 63, 44, 0.08);
+      --shadow-sm: 0 6px 18px rgba(74, 63, 44, 0.06);
+      --text: #1e1e1c;
+      --text-secondary: #575651;
+      --text-muted: #84827a;
+      --accent: #1e1e1c;
+      --accent-hover: #33332f;
+      --accent-contrast: #ffffff;
+      --accent-soft: #ebe8df;
+      --accent-grad: linear-gradient(135deg, #1e1e1c, #3d3c37);
+      --daily-bg: linear-gradient(135deg, rgba(255, 243, 214, 0.95), rgba(255, 250, 239, 0.95));
+      --daily-border: rgba(217, 155, 42, 0.25);
+      --daily-kicker: #8b6f3d;
+      --daily-grad: linear-gradient(90deg, #f59e0b, #ef4444, #7c3aed);
+      --lucky-bg: #fff4cc;
+      --lucky-border: #1e1e1c;
+      --lucky-text: #1e1e1c;
+      --wheel-cell-bg: #f9f8f4;
+      --wheel-cell-hover: #f0eee6;
+      --wheel-active-bg: #fff2b2;
+      --wheel-active-border: #d97706;
+      --buff-bg: #fef3c7;
+      --buff-text: #78350f;
+      --buff-border: #fcd34d;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --success: #15803d;
+      --success-bg: #ecfdf3;
+      --warning: #b45309;
+      --swatch: #e9e2d2;
+      --swatch-dot: #1e1e1c;
+      color-scheme: light;
+    }
+
+    /* 2. Midnight Slate (Crisp modern dark mode) */
+    html[data-theme="midnight"] {
+      --bg-base: #0d111a;
+      --bg-grad: linear-gradient(180deg, #0d111a 0%, #111827 100%);
+      --bg-glow: radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.18), transparent 40%),
+                 radial-gradient(circle at 86% 10%, rgba(245, 158, 11, 0.10), transparent 36%);
+      --surface: rgba(22, 28, 42, 0.88);
+      --surface-solid: #161c2a;
+      --surface-muted: #1e2638;
+      --surface-hover: #28324a;
+      --sidebar-bg: rgba(18, 24, 38, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8a99b2;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-contrast: #0b0f19;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --accent-grad: linear-gradient(135deg, #6366f1, #8b5cf6);
+      --daily-bg: linear-gradient(135deg, rgba(120, 53, 15, 0.28), rgba(30, 41, 59, 0.85));
+      --daily-border: rgba(251, 191, 36, 0.25);
+      --daily-kicker: #fbbf24;
+      --daily-grad: linear-gradient(90deg, #f59e0b, #ec4899, #818cf8);
+      --lucky-bg: rgba(245, 158, 11, 0.22);
+      --lucky-border: #fbbf24;
+      --lucky-text: #fde68a;
+      --wheel-cell-bg: #1d2537;
+      --wheel-cell-hover: #27324b;
+      --wheel-active-bg: rgba(251, 191, 36, 0.24);
+      --wheel-active-border: #fbbf24;
+      --buff-bg: rgba(129, 140, 248, 0.16);
+      --buff-text: #c7d2fe;
+      --buff-border: rgba(129, 140, 248, 0.35);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --warning: #fbbf24;
+      --swatch: #111827;
+      --swatch-dot: #818cf8;
+      color-scheme: dark;
+    }
+
+    /* 3. Matcha Sage (Botanical calming green) */
+    html[data-theme="matcha"] {
+      --bg-base: #eef3ec;
+      --bg-grad: linear-gradient(180deg, #f3f7f1 0%, #e4ece0 100%);
+      --bg-glow: radial-gradient(circle at 14% 8%, rgba(167, 210, 160, 0.36), transparent 42%),
+                 radial-gradient(circle at 90% 14%, rgba(232, 245, 224, 0.8), transparent 36%);
+      --surface: rgba(252, 254, 251, 0.9);
+      --surface-solid: #fcfefb;
+      --surface-muted: #ecf2e8;
+      --surface-hover: #dfe9da;
+      --sidebar-bg: rgba(247, 251, 245, 0.72);
+      --border: rgba(41, 71, 45, 0.10);
+      --border-strong: rgba(41, 71, 45, 0.20);
+      --shadow: 0 18px 44px rgba(45, 76, 48, 0.08);
+      --shadow-sm: 0 6px 16px rgba(45, 76, 48, 0.06);
+      --text: #1c2e1f;
+      --text-secondary: #435c47;
+      --text-muted: #6f8672;
+      --accent: #2f5d3a;
+      --accent-hover: #23492c;
+      --accent-contrast: #ffffff;
+      --accent-soft: #dceadb;
+      --accent-grad: linear-gradient(135deg, #2f5d3a, #4d8055);
+      --daily-bg: linear-gradient(135deg, rgba(220, 238, 212, 0.92), rgba(245, 250, 241, 0.95));
+      --daily-border: rgba(47, 93, 58, 0.22);
+      --daily-kicker: #2f5d3a;
+      --daily-grad: linear-gradient(90deg, #84cc16, #22c55e, #0d9488);
+      --lucky-bg: #fef9c3;
+      --lucky-border: #2f5d3a;
+      --lucky-text: #1c2e1f;
+      --wheel-cell-bg: #f3f7f1;
+      --wheel-cell-hover: #e5efe0;
+      --wheel-active-bg: #dcfce7;
+      --wheel-active-border: #16a34a;
+      --buff-bg: #dcfce7;
+      --buff-text: #14532d;
+      --buff-border: #86efac;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --success: #15803d;
+      --success-bg: #ecfdf3;
+      --warning: #a16207;
+      --swatch: #d7e7d3;
+      --swatch-dot: #2f5d3a;
+      color-scheme: light;
+    }
+
+    /* 4. Sakura Blush (Soft warm rose daylight) */
+    html[data-theme="sakura"] {
+      --bg-base: #fbf0f3;
+      --bg-grad: linear-gradient(180deg, #fdf5f7 0%, #f6e4ea 100%);
+      --bg-glow: radial-gradient(circle at 10% 8%, rgba(255, 214, 226, 0.55), transparent 40%),
+                 radial-gradient(circle at 88% 12%, rgba(255, 235, 212, 0.45), transparent 36%);
+      --surface: rgba(255, 252, 253, 0.92);
+      --surface-solid: #fffcfd;
+      --surface-muted: #f8ebf0;
+      --surface-hover: #f2dde5;
+      --sidebar-bg: rgba(255, 248, 250, 0.74);
+      --border: rgba(110, 42, 68, 0.09);
+      --border-strong: rgba(110, 42, 68, 0.18);
+      --shadow: 0 18px 44px rgba(131, 56, 86, 0.08);
+      --shadow-sm: 0 6px 16px rgba(131, 56, 86, 0.06);
+      --text: #361926;
+      --text-secondary: #683b4e;
+      --text-muted: #986d80;
+      --accent: #be3e68;
+      --accent-hover: #9f3055;
+      --accent-contrast: #ffffff;
+      --accent-soft: #f9dce6;
+      --accent-grad: linear-gradient(135deg, #be3e68, #e06386);
+      --daily-bg: linear-gradient(135deg, rgba(255, 232, 240, 0.95), rgba(255, 247, 249, 0.95));
+      --daily-border: rgba(190, 62, 104, 0.22);
+      --daily-kicker: #9f3055;
+      --daily-grad: linear-gradient(90deg, #fb7185, #ec4899, #a855f7);
+      --lucky-bg: #fff1c2;
+      --lucky-border: #be3e68;
+      --lucky-text: #361926;
+      --wheel-cell-bg: #fdf5f8;
+      --wheel-cell-hover: #f7e4eb;
+      --wheel-active-bg: #fce7f3;
+      --wheel-active-border: #db2777;
+      --buff-bg: #fce7f3;
+      --buff-text: #831843;
+      --buff-border: #f9a8d4;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --success: #15803d;
+      --success-bg: #ecfdf3;
+      --warning: #b45309;
+      --swatch: #f8dce6;
+      --swatch-dot: #be3e68;
+      color-scheme: light;
+    }
+
+    /* 5. Ocean Breeze (Cool airy coastal teal) */
+    html[data-theme="ocean"] {
+      --bg-base: #eaf3f7;
+      --bg-grad: linear-gradient(180deg, #f2f9fc 0%, #e0eef5 100%);
+      --bg-glow: radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.32), transparent 40%),
+                 radial-gradient(circle at 86% 12%, rgba(153, 246, 228, 0.30), transparent 36%);
+      --surface: rgba(255, 255, 255, 0.91);
+      --surface-solid: #ffffff;
+      --surface-muted: #e9f2f7;
+      --surface-hover: #dae9f2;
+      --sidebar-bg: rgba(247, 252, 255, 0.72);
+      --border: rgba(15, 76, 108, 0.09);
+      --border-strong: rgba(15, 76, 108, 0.18);
+      --shadow: 0 18px 44px rgba(14, 72, 102, 0.08);
+      --shadow-sm: 0 6px 16px rgba(14, 72, 102, 0.06);
+      --text: #0f293a;
+      --text-secondary: #32556b;
+      --text-muted: #658498;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-contrast: #ffffff;
+      --accent-soft: #d7eefb;
+      --accent-grad: linear-gradient(135deg, #0369a1, #0d9488);
+      --daily-bg: linear-gradient(135deg, rgba(224, 242, 254, 0.95), rgba(240, 253, 250, 0.95));
+      --daily-border: rgba(3, 105, 161, 0.22);
+      --daily-kicker: #0369a1;
+      --daily-grad: linear-gradient(90deg, #06b6d4, #0284c7, #6366f1);
+      --lucky-bg: #fef3c7;
+      --lucky-border: #0369a1;
+      --lucky-text: #0f293a;
+      --wheel-cell-bg: #f1f8fc;
+      --wheel-cell-hover: #e1eff7;
+      --wheel-active-bg: #e0f2fe;
+      --wheel-active-border: #0284c7;
+      --buff-bg: #e0f2fe;
+      --buff-text: #0c4a6e;
+      --buff-border: #7dd3fc;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --success: #0f766e;
+      --success-bg: #f0fdfa;
+      --warning: #b45309;
+      --swatch: #d7edf7;
+      --swatch-dot: #0369a1;
+      color-scheme: light;
+    }
+
+    /* 6. Espresso Gold (Cozy dark study desk) */
+    html[data-theme="espresso"] {
+      --bg-base: #181310;
+      --bg-grad: linear-gradient(180deg, #1b1511 0%, #14100d 100%);
+      --bg-glow: radial-gradient(circle at 14% 8%, rgba(217, 155, 67, 0.16), transparent 40%),
+                 radial-gradient(circle at 88% 12%, rgba(161, 98, 45, 0.12), transparent 38%);
+      --surface: rgba(37, 30, 25, 0.90);
+      --surface-solid: #251e19;
+      --surface-muted: #2f2620;
+      --surface-hover: #3b3028;
+      --sidebar-bg: rgba(32, 25, 20, 0.80);
+      --border: rgba(245, 217, 178, 0.10);
+      --border-strong: rgba(245, 217, 178, 0.20);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.30);
+      --text: #f7efe5;
+      --text-secondary: #d7c5b2;
+      --text-muted: #9c8a77;
+      --accent: #e5a94e;
+      --accent-hover: #d49332;
+      --accent-contrast: #1b140f;
+      --accent-soft: rgba(229, 169, 78, 0.18);
+      --accent-grad: linear-gradient(135deg, #d99438, #f0be67);
+      --daily-bg: linear-gradient(135deg, rgba(120, 74, 24, 0.32), rgba(45, 36, 29, 0.88));
+      --daily-border: rgba(229, 169, 78, 0.30);
+      --daily-kicker: #f0be67;
+      --daily-grad: linear-gradient(90deg, #d97706, #f59e0b, #fbbf24);
+      --lucky-bg: rgba(229, 169, 78, 0.24);
+      --lucky-border: #f0be67;
+      --lucky-text: #fef3c7;
+      --wheel-cell-bg: #2e251f;
+      --wheel-cell-hover: #3b3028;
+      --wheel-active-bg: rgba(229, 169, 78, 0.26);
+      --wheel-active-border: #f0be67;
+      --buff-bg: rgba(229, 169, 78, 0.18);
+      --buff-text: #fde68a;
+      --buff-border: rgba(229, 169, 78, 0.4);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.15);
+      --warning: #fbbf24;
+      --swatch: #2a211b;
+      --swatch-dot: #e5a94e;
+      color-scheme: dark;
+    }
+
+    /* ============================================================
+       BASE & LAYOUT
+       ============================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      background-color: var(--bg-base);
+      background-image: var(--bg-glow), var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.25s ease;
+    }
+
+    body {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    svg.icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    svg.icon-sm { width: 15px; height: 15px; }
+    svg.icon-lg { width: 22px; height: 22px; }
+
+    /* ============================================================
+       SIDEBAR
+       ============================================================ */
+    .sidebar {
+      width: 232px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 20px;
+      align-self: flex-start;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--accent-grad);
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-title { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+      width: 100%;
+    }
+
+    .sidebar-item:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    /* Fix contrast bug from original StudyHub: active hover stays high contrast */
+    .sidebar-item.active,
+    .sidebar-item.active:hover {
+      background: var(--accent-grad);
+      color: var(--accent-contrast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-controls {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      background: var(--surface-solid);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .theme-quick {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 4px;
+    }
+    .theme-quick-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.12); }
+    .swatch-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      transform: scale(1.08);
+    }
+    .swatch-inner {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    /* ============================================================
+       MAIN CONTENT & CARDS
+       ============================================================ */
+    .main {
+      flex: 1;
+      min-width: 0;
+      max-width: 1080px;
+      padding: 4px 6px 40px;
+    }
+
+    .page { display: none; animation: fadeIn 0.22s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 9px 17px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.14s ease, border-color var(--transition), opacity var(--transition);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent-grad);
+      color: var(--accent-contrast);
+      border-color: transparent;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-grad);
+      filter: brightness(1.07);
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-color: transparent;
+    }
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.96);
+      border-color: var(--danger);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    /* Inputs */
+    .input {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .input-sm { padding: 6px 12px; font-size: 0.84rem; width: 76px; }
+
+    /* ============================================================
+       QUOTE CARD
+       ============================================================ */
+    .quote-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .quote-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .quote-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .quote-text {
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .quote-author {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       PROGRESS, TIMER & STATS
+       ============================================================ */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .goal-title {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .hours-badge {
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .progress-track {
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+    }
+    .milestones {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-box {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--daily-bg);
+      border: 1px solid var(--daily-border);
+    }
+    .daily-kicker { color: var(--daily-kicker); }
+    .daily-hint {
+      margin-top: 7px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .timer-section {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .timer-display {
+      font-size: 2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      padding: 10px 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      min-width: 170px;
+      text-align: center;
+    }
+    .timer-status {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .mode-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .radio-label input { accent-color: var(--accent); cursor: pointer; }
+    .phase-chip {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .phase-chip.break {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .pomodoro-settings {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .pomodoro-settings.show { display: flex; }
+
+    .stats-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .stat-label {
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .effects-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .buff-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--buff-bg);
+      color: var(--buff-text);
+      border: 1px solid var(--buff-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       REWARD VAULT (COLLAPSIBLE)
+       ============================================================ */
+    .vault-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vault-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .vault-toggle .chevron { transition: transform 0.22s ease; }
+    .vault-toggle.open .chevron { transform: rotate(90deg); }
+    .vault-count { color: var(--text-muted); font-weight: 500; }
+
+    .vault-body { display: none; margin-top: 16px; }
+    .vault-body.open { display: block; animation: fadeIn 0.2s ease; }
+
+    .reward-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .reward-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+      transition: border-color var(--transition);
+    }
+    .reward-tag:hover { border-color: var(--border-strong); }
+    .reward-tag.special {
+      background: var(--buff-bg);
+      color: var(--buff-text);
+      border-color: var(--buff-border);
+      font-weight: 500;
+    }
+    .tag-action {
+      border: none;
+      background: transparent;
+      color: inherit;
+      opacity: 0.55;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 2px;
+      border-radius: 50%;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .tag-action:hover { opacity: 1; background: rgba(128, 128, 128, 0.16); }
+
+    .inline-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .inline-form .input-grow { flex: 1; min-width: 180px; }
+
+    /* ============================================================
+       REWARD WHEEL (5x3 PERIMETER GRID)
+       ============================================================ */
+    .wheel-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .wheel-status {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-right: auto;
+    }
+
+    .wheel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(84px, auto));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .wheel-cell {
+      background: var(--wheel-cell-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      min-height: 92px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.28s ease, box-shadow 0.18s ease;
+    }
+    .wheel-cell:hover {
+      background: var(--wheel-cell-hover);
+      border-color: var(--border-strong);
+    }
+    .wheel-cell.jackpot {
+      background: var(--lucky-bg);
+      border: 3px solid var(--lucky-border);
+      color: var(--lucky-text);
+    }
+    .wheel-cell.fade-out {
+      opacity: 0.26;
+      transform: scale(0.92);
+      border-style: dashed;
+    }
+    .wheel-cell.eliminating:hover {
+      border-color: var(--danger);
+      transform: translateY(-2px);
+    }
+    .wheel-cell.flipping {
+      animation: cardFlip 0.36s ease;
+    }
+    @keyframes cardFlip {
+      0% { transform: scaleX(1); }
+      50% { transform: scaleX(0.08); }
+      100% { transform: scaleX(1); }
+    }
+    .wheel-cell.highlight {
+      background: var(--wheel-active-bg);
+      border-color: var(--wheel-active-border);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-sm);
+      transform: scale(1.04);
+      z-index: 2;
+    }
+    .wheel-cell.winner {
+      background: var(--wheel-active-bg);
+      border: 2.5px solid var(--wheel-active-border);
+      box-shadow: 0 0 0 5px var(--accent-soft), var(--shadow);
+      animation: pulseWin 0.7s ease 2;
+      z-index: 3;
+    }
+    @keyframes pulseWin {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .wheel-cell .cell-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .wheel-cell .cell-q {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      opacity: 0.52;
+    }
+    .wheel-cell.jackpot .cell-q { opacity: 0.9; }
+
+    .wheel-spacer { pointer-events: none; }
+
+    .wheel-center-wrap {
+      display: grid;
+      place-items: center;
+    }
+    .spin-center-btn {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+    .spin-center-btn:hover:not(:disabled) {
+      background: var(--accent-grad);
+      color: var(--accent-contrast);
+      border-color: transparent;
+      transform: scale(1.06);
+    }
+    .spin-center-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ============================================================
+       SHOP
+       ============================================================ */
+    .shop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .shop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      transition: border-color var(--transition);
+    }
+    .shop-row:hover { border-color: var(--border-strong); }
+    .shop-info { min-width: 0; }
+    .shop-name { font-size: 0.96rem; font-weight: 600; }
+    .shop-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .star-cost {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--buff-bg);
+      color: var(--buff-text);
+      border: 1px solid var(--buff-border);
+      font-weight: 600;
+    }
+    .shop-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* ============================================================
+       HISTORY
+       ============================================================ */
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-pills {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-pill.active {
+      background: var(--accent-grad);
+      color: var(--accent-contrast);
+      border-color: transparent;
+    }
+    .history-group-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin: 14px 0 8px;
+    }
+    .history-group-title:first-child { margin-top: 0; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .history-time {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* ============================================================
+       SETTINGS & THEME GALLERY
+       ============================================================ */
+    .settings-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .settings-block-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .settings-block-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .theme-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .theme-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.2s, box-shadow 0.2s;
+    }
+    .theme-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .theme-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .theme-preview {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .theme-preview-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+    .theme-card-name { font-size: 0.9rem; font-weight: 600; }
+    .theme-card-tag { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-hover);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      top: 3px;
+      background: var(--surface-solid);
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: var(--transition);
+    }
+    .switch input:checked + .slider {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .settings-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       MODALS (INFO, LUCKY GATE, CUSTOM DIALOG)
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 18, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      animation: fadeIn 0.18s ease;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .modal-box.wide { max-width: 560px; }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.18rem; font-weight: 700; }
+    .modal-body { font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
+    .modal-body ul { padding-left: 18px; margin-top: 8px; }
+    .modal-body li { margin-bottom: 6px; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    /* Lucky Gate 4x4 perimeter grid */
+    .lucky-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+    .lucky-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(62px, auto));
+      gap: 10px;
+    }
+    .lucky-cell {
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--wheel-cell-bg);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.14s, background 0.14s, border-color 0.14s;
+    }
+    .lucky-cell.pos { color: var(--success); }
+    .lucky-cell.neg { color: var(--danger); }
+    .lucky-cell.zero { color: var(--text-muted); }
+    .lucky-cell.highlight {
+      background: var(--wheel-active-bg);
+      border-color: var(--wheel-active-border);
+      transform: scale(1.06);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .lucky-center {
+      grid-column: 2 / 4;
+      grid-row: 2 / 4;
+      display: grid;
+      place-items: center;
+    }
+    .lucky-spin-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      color: var(--accent-contrast);
+      border: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .lucky-spin-btn:hover:not(:disabled) { transform: scale(1.06); }
+    .lucky-spin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .lucky-result {
+      margin-top: 12px;
+      min-height: 22px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1500;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      padding: 11px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      font-weight: 500;
+      max-width: 340px;
+      animation: toastIn 0.25s ease;
+    }
+    .toast.success { border-left-color: var(--success); }
+    .toast.warning { border-left-color: var(--warning); }
+    .toast.danger { border-left-color: var(--danger); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2000;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .theme-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 780px) {
+      body {
+        flex-direction: column;
+        padding: 12px;
+        gap: 14px;
+      }
+      .sidebar {
+        width: 100%;
+        position: static;
+        padding: 12px;
+        gap: 10px;
+      }
+      .brand { padding-bottom: 8px; }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .sidebar-item {
+        width: auto;
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 9px 11px;
+        font-size: 0.84rem;
+      }
+      .sidebar-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding-top: 10px;
+      }
+      .lang-toggle { width: 120px; }
+      .theme-quick { padding: 0; }
+      .theme-quick-header { display: none; }
+      .main { padding: 0 0 32px; }
+      .card { padding: 18px 16px; }
+      .timer-display { width: 100%; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wheel-grid { gap: 7px; }
+      .wheel-cell { min-height: 76px; padding: 6px 4px; }
+      .wheel-cell .cell-label { font-size: 0.68rem; }
+      .spin-center-btn { width: 64px; height: 64px; font-size: 0.68rem; }
+      .theme-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">StudyHub</span>
+        <span class="brand-sub">trial vers</span>
+      </div>
+    </div>
+
+    <nav class="nav-list" aria-label="Main navigation">
+      <button class="sidebar-item active" data-page="studyhub">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span data-i18n="navStudy"></span>
+      </button>
+      <button class="sidebar-item" data-page="shop">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+        <span data-i18n="navShop"></span>
+      </button>
+      <button class="sidebar-item" data-page="history">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        <span data-i18n="navHistory"></span>
+      </button>
+      <button class="sidebar-item" data-page="settings">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span data-i18n="navSettings"></span>
+      </button>
+    </nav>
+
+    <div class="sidebar-controls">
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="vi">VI</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+
+      <div class="theme-quick">
+        <div class="theme-quick-header">
+          <span data-i18n="themeLabel"></span>
+          <span id="sidebarThemeName"></span>
+        </div>
+        <div class="swatch-row" id="sidebarSwatches"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main">
+    <!-- PAGE 1: STUDY HUB -->
+    <section class="page active" id="page-studyhub">
+      <div class="page-header">
+        <h1 data-i18n="navStudy"></h1>
+        <span class="phase-chip" id="topStarsBadge">⭐ 0</span>
+      </div>
+
+      <!-- Quote Card -->
+      <div class="card quote-card">
+        <div class="quote-top">
+          <span class="quote-pill" id="quoteCategory"></span>
+          <button class="btn btn-icon" id="refreshQuoteBtn" title="">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          </button>
+        </div>
+        <p class="quote-text" id="quoteText"></p>
+        <p class="quote-author" id="quoteAuthor"></p>
+      </div>
+
+      <!-- Progress, Timer & Stats Card -->
+      <div class="card">
+        <div class="progress-header">
+          <div>
+            <div class="kicker" data-i18n="totalProgress"></div>
+            <div class="goal-title" data-i18n="goal100"></div>
+          </div>
+          <div class="hours-badge" id="hoursDisplay">0 / 100</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="milestones">
+          <span>0h</span><span>20h</span><span>40h</span><span>60h</span><span>100h</span>
+        </div>
+
+        <!-- Daily Progress Sub-card -->
+        <div class="daily-box">
+          <div class="progress-header" style="margin-bottom:8px;">
+            <div>
+              <div class="kicker daily-kicker" data-i18n="todayProgress"></div>
+              <div class="goal-title" data-i18n="dailyBarTitle"></div>
+            </div>
+            <div class="hours-badge" id="dailyProgressText">0 / 10</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="dailyProgressFill" style="background: var(--daily-grad);"></div>
+          </div>
+          <div class="daily-hint" id="dailyProgressHint"></div>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-section">
+          <div class="timer-bar">
+            <div class="timer-display" id="timerDisplay">00:00:00</div>
+            <button class="btn btn-primary" id="timerToggleBtn">
+              <span id="timerToggleIcon"></span>
+              <span id="timerToggleText"></span>
+            </button>
+            <button class="btn" id="timerResetBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span data-i18n="reset"></span>
+            </button>
+          </div>
+          <div class="timer-status" id="sessionStatusText"></div>
+
+          <div class="mode-row">
+            <label class="radio-label">
+              <input type="radio" name="timerMode" value="countup" checked />
+              <span data-i18n="modeCountup"></span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="timerMode" value="pomodoro" />
+              <span data-i18n="modePomodoro"></span>
+            </label>
+            <span class="phase-chip" id="phaseLabel"></span>
+            <span style="color:var(--text-muted); font-size:0.84rem;" id="pomodoroConfig"></span>
+          </div>
+
+          <div class="pomodoro-settings" id="pomodoroSettings">
+            <label class="radio-label">
+              <span data-i18n="pomoStudyLabel"></span>
+              <input type="number" class="input input-sm" id="pomodoroStudy" min="1" max="180" value="25" />
+            </label>
+            <label class="radio-label">
+              <span data-i18n="pomoBreakLabel"></span>
+              <input type="number" class="input input-sm" id="pomodoroBreak" min="1" max="60" value="5" />
+            </label>
+            <button class="btn btn-primary btn-sm" id="applyPomodoroBtn" data-i18n="apply"></button>
+          </div>
+        </div>
+
+        <!-- 5 Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="statStars"></div>
+            <div class="stat-value" id="starDisplay">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="statTickets"></div>
+            <div class="stat-value" id="ticketDisplay">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="statToday"></div>
+            <div class="stat-value" id="todayStudyDisplay">0m</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="statStreak"></div>
+            <div class="stat-value" id="streakDaysDisplay">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="statLifetime"></div>
+            <div class="stat-value" id="lifetimeHoursDisplay">0</div>
+          </div>
+        </div>
+
+        <!-- Active Effects -->
+        <div class="effects-bar" id="activeEffects"></div>
+      </div>
+
+      <!-- Reward Vault (Collapsible) -->
+      <div class="card">
+        <div class="vault-header">
+          <button class="vault-toggle" id="vaultToggle" aria-expanded="false">
+            <svg class="icon chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            <span data-i18n="vaultTitle"></span>
+            <span class="vault-count" id="vaultCount">(48)</span>
+          </button>
+          <button class="btn btn-icon" id="vaultInfoBtn" title="">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </button>
+        </div>
+
+        <div class="vault-body" id="vaultContent">
+          <div class="reward-pool" id="rewardPoolList"></div>
+          <div class="inline-form">
+            <input type="text" class="input input-grow" id="newRewardName" />
+            <button class="btn btn-primary" id="addRewardBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span data-i18n="add"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reward Wheel Card -->
+      <div class="card">
+        <div class="wheel-controls">
+          <button class="btn btn-primary" id="prepareWheelBtn" data-i18n="prepareSpin"></button>
+          <button class="btn" id="confirmRevealBtn" disabled>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="confirm"></span>
+          </button>
+          <span class="wheel-status" id="wheelStatus"></span>
+          <button class="btn btn-sm" id="resumeLuckyBtn" style="display:none;" data-i18n="resumeLucky"></button>
+          <button class="btn btn-sm" id="resetWheelBtn" data-i18n="resetWheel"></button>
+        </div>
+
+        <div class="wheel-grid" id="wheelGrid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: SHOP -->
+    <section class="page" id="page-shop">
+      <div class="page-header">
+        <h1 data-i18n="navShop"></h1>
+        <span class="phase-chip" id="shopStarsBadge">⭐ 0</span>
+      </div>
+
+      <div class="card">
+        <div class="inline-form">
+          <input type="text" class="input input-grow" id="shopItemName" />
+          <input type="number" class="input" id="shopItemCost" min="1" style="width:110px;" />
+          <button class="btn btn-primary" id="addShopItemBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="add"></span>
+          </button>
+        </div>
+        <div class="shop-list" id="shopList"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: HISTORY -->
+    <section class="page" id="page-history">
+      <div class="page-header">
+        <h1 data-i18n="navHistory"></h1>
+        <button class="btn btn-sm btn-danger" id="clearHistoryBtn" data-i18n="clearHistory"></button>
+      </div>
+
+      <div class="card">
+        <div class="history-toolbar">
+          <div class="filter-pills" role="tablist">
+            <button class="filter-pill active" data-filter="all" data-i18n="filterAll"></button>
+            <button class="filter-pill" data-filter="purchases" data-i18n="filterPurchases"></button>
+            <button class="filter-pill" data-filter="activity" data-i18n="filterActivity"></button>
+          </div>
+          <input type="text" class="input" id="historySearch" style="max-width:240px; width:100%;" />
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="page-header">
+        <h1 data-i18n="navSettings"></h1>
+      </div>
+
+      <div class="settings-grid">
+        <!-- Language -->
+        <div class="card">
+          <div class="settings-row">
+            <div>
+              <div class="settings-block-title" data-i18n="settingsLangTitle"></div>
+              <div class="settings-block-desc" style="margin-bottom:0;" data-i18n="settingsLangDesc"></div>
+            </div>
+            <div class="lang-toggle" style="width:170px;">
+              <button class="lang-btn" data-lang="vi">Tiếng Việt</button>
+              <button class="lang-btn" data-lang="en">English</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theme Picker -->
+        <div class="card">
+          <div class="settings-block-title" data-i18n="settingsThemeTitle"></div>
+          <div class="settings-block-desc" data-i18n="settingsThemeDesc"></div>
+          <div class="theme-cards" id="themeGallery"></div>
+        </div>
+
+        <!-- Sound Toggle -->
+        <div class="card">
+          <div class="settings-row">
+            <div>
+              <div class="settings-block-title" data-i18n="settingsSoundTitle"></div>
+              <div class="settings-block-desc" style="margin-bottom:0;" data-i18n="settingsSoundDesc"></div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="soundToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Data Backup -->
+        <div class="card">
+          <div class="settings-block-title" data-i18n="settingsDataTitle"></div>
+          <div class="settings-block-desc" data-i18n="settingsDataDesc"></div>
+          <div class="settings-actions">
+            <button class="btn" id="exportBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="exportJson"></span>
+            </button>
+            <button class="btn" id="importBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span data-i18n="importJson"></span>
+            </button>
+            <input type="file" id="importFileInput" accept=".json" hidden />
+            <button class="btn btn-danger" id="resetBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+              <span data-i18n="resetAll"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Mechanics Info Modal -->
+  <div class="modal-overlay" id="infoModal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <div class="modal-title" data-i18n="infoTitle"></div>
+        <button class="btn btn-icon" data-close="infoModal">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close="infoModal" data-i18n="gotIt"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lucky Gate Popup -->
+  <div class="modal-overlay" id="luckyModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">🍀 Lucky Gate</div>
+        <button class="btn btn-icon" id="closeLuckyBtn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="lucky-meta">
+        <span id="luckyCostText"></span>
+        <span id="luckySpinsLeft"></span>
+        <span id="luckyStarsNow"></span>
+      </div>
+      <div class="lucky-grid" id="luckyGrid"></div>
+      <div class="lucky-result" id="luckyResult"></div>
+    </div>
+  </div>
+
+  <!-- Custom Dialog Modal (replaces alert/confirm/prompt) -->
+  <div class="modal-overlay" id="dialogModal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <div class="modal-title" id="dialogTitle"></div>
+        <button class="btn btn-icon" id="dialogCloseX">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="dialogBody"></div>
+      <div class="modal-footer" id="dialogFooter"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ============================================================
+       CONSTANTS & METADATA
+       ============================================================ */
+    const STORAGE_KEY = 'studyhub_trial_vers_v1';
+    const GOAL_HOURS = 100;
+    const MAX_DAILY_SECONDS = 36000; // 10 hours
+    const LUCKY_COST = 2;
+    const LUCKY_MAX_SPINS = 3;
+
+    const THEMES = [
+      { id: 'cream',    swatch: '#efe9da', dot: '#1e1e1c', type: 'light' },
+      { id: 'midnight', swatch: '#131b2c', dot: '#818cf8', type: 'dark'  },
+      { id: 'matcha',   swatch: '#d9e8d4', dot: '#2f5d3a', type: 'light' },
+      { id: 'sakura',   swatch: '#f9dde7', dot: '#be3e68', type: 'light' },
+      { id: 'ocean',    swatch: '#d8edf8', dot: '#0369a1', type: 'light' },
+      { id: 'espresso', swatch: '#29201a', dot: '#e5a94e', type: 'dark'  },
+    ];
+
+    const I18N = {
+      vi: {
+        navStudy: 'Trung tâm Học tập',
+        navShop: 'Cửa hàng',
+        navHistory: 'Lịch sử',
+        navSettings: 'Cài đặt',
+        themeLabel: 'Giao diện',
+        themeLight: 'Sáng',
+        themeDark: 'Tối',
+        themes: {
+          cream: 'Giấy ấm',
+          midnight: 'Đêm huyền bí',
+          matcha: 'Trà xanh',
+          sakura: 'Hoa anh đào',
+          ocean: 'Biển xanh',
+          espresso: 'Cà phê tối',
+        },
+        refreshQuote: 'Đổi câu động lực',
+        totalProgress: 'Tổng tiến độ',
+        goal100: 'Mục tiêu 100 giờ',
+        todayProgress: 'Tiến trình hôm nay',
+        dailyBarTitle: 'Thanh học trong ngày',
+        hoursUnit: 'giờ',
+        dailyRemaining: (dur) => `Còn ${dur} nữa để chạm mốc tối đa 10 giờ hôm nay.`,
+        dailyComplete: 'Bạn đã hoàn thành mục tiêu tối đa 10 giờ hôm nay! Quá đỉnh 🎉',
+        start: 'Bắt đầu',
+        pause: 'Tạm dừng',
+        reset: 'Đặt lại',
+        statusIdle: 'Thời gian học được ghi nhận theo thời gian thực.',
+        statusCountupRun: (dur) => `Đang đếm phiên học · ${dur}`,
+        statusCountupPaused: (dur) => `Đã tạm dừng · ${dur}`,
+        statusPomoStudy: 'Đang trong phiên Học Pomodoro',
+        statusPomoBreak: 'Đang trong giờ Nghỉ Pomodoro',
+        statusPomoReady: 'Sẵn sàng bắt đầu phiên Pomodoro.',
+        modeCountup: 'Đếm tiến',
+        modePomodoro: 'Pomodoro',
+        phaseStudy: 'Học',
+        phaseBreak: 'Nghỉ',
+        pomoConfig: (s, b) => `${s} / ${b} phút`,
+        pomoStudyLabel: 'Học (phút)',
+        pomoBreakLabel: 'Nghỉ (phút)',
+        apply: 'Áp dụng',
+        pomoApplied: (s, b) => `Đã áp dụng Pomodoro: ${s} / ${b} phút`,
+        pomoInvalid: 'Vui lòng nhập số phút hợp lệ (Học: 1–180, Nghỉ: 1–60).',
+        pomoStudyDone: 'Hoàn thành phiên học Pomodoro! Chuyển sang nghỉ nhé.',
+        pomoBreakDone: 'Hết giờ nghỉ rồi! Quay lại học thôi.',
+        statStars: 'Sao hiện có',
+        statTickets: 'Vé quay',
+        statToday: 'Hôm nay',
+        statStreak: 'Streak ngày',
+        statLifetime: 'Tổng giờ',
+        noEffects: 'Không có hiệu ứng đặc biệt',
+        buffDouble: '×2 Sao tiếp theo',
+        buffTriple: '×3 Sao tiếp theo',
+        buffRush: (n) => `Star Rush (còn ${n} lượt)`,
+        buffLuckyDay: 'Ngày may mắn (đang bật)',
+        vaultTitle: 'Kho phần thưởng',
+        mechanicsTip: 'Giải thích cơ chế',
+        newRewardPlaceholder: 'Tên phần thưởng mới...',
+        add: 'Thêm',
+        edit: 'Sửa',
+        delete: 'Xóa',
+        cancel: 'Hủy',
+        save: 'Lưu',
+        ok: 'Đồng ý',
+        gotIt: 'Đã hiểu',
+        prepareSpin: 'Chuẩn bị quay',
+        confirm: 'Xác nhận',
+        spin: 'QUAY',
+        resetWheel: 'Đặt lại bánh xe',
+        resumeLucky: 'Mở lại Lucky Gate',
+        wheelReady: 'Sẵn sàng',
+        wheelEliminate: (left) => `Chọn xóa thêm ${left} ô bất kỳ (trừ Lucky Gate).`,
+        wheelConfirmReady: 'Đã xóa 2 ô! Nhấn "Xác nhận" để lật thẻ.',
+        wheelRevealing: 'Đang lật phần thưởng...',
+        wheelSpinReady: 'Nhấn "QUAY" ở giữa để nhận thưởng!',
+        wheelSpinning: 'Đang quay...',
+        wheelWon: (name) => `Trúng: ${name}`,
+        needTicketTitle: 'Thiếu vé quay',
+        needTicketMsg: 'Bạn cần 1 vé quay. Học đủ 1 giờ để nhận +1 vé nhé!',
+        needRewardsMsg: 'Kho phần thưởng cần ít nhất 11 mục để tạo vòng quay.',
+        luckyNoRemove: 'Không thể xóa ô Lucky Gate!',
+        luckyMaxRemove: 'Bạn chỉ được xóa đúng 2 ô. Nhấn "Xác nhận" hoặc nhấn lại ô đã xóa để đổi ý.',
+        luckyCostText: `Phí: ${LUCKY_COST} ⭐ / lượt`,
+        luckySpinsLeft: (n) => `Còn ${n}/${LUCKY_MAX_SPINS} lượt`,
+        luckyStarsNow: (s) => `Hiện có: ${s} ⭐`,
+        luckyWonMsg: (delta) => delta > 0 ? `Tuyệt vời! Bạn nhận +${delta} ⭐` : delta < 0 ? `Tiếc quá! Bạn mất ${Math.abs(delta)} ⭐` : 'Hòa vốn! Không cộng/trừ sao.',
+        luckyDone: 'Đã hết 3 lượt Lucky Gate!',
+        editRewardTitle: 'Sửa phần thưởng',
+        deleteRewardTitle: 'Xóa phần thưởng?',
+        deleteRewardMsg: (name) => `Bạn có chắc muốn xóa "${name}" khỏi kho không?`,
+        minRewardAlert: 'Không thể xóa thêm — cần giữ tối thiểu 11 phần thưởng.',
+        shopNamePlaceholder: 'Tên vật phẩm...',
+        shopCostPlaceholder: 'Sao',
+        shopInvalid: 'Vui lòng nhập tên vật phẩm và số sao hợp lệ (> 0).',
+        neverRedeemed: 'Chưa đổi',
+        lastRedeemed: (ts) => `Lần cuối: ${ts}`,
+        notEnoughStars: 'Không đủ sao!',
+        notEnoughStarsMsg: (cost, have) => `Bạn cần ${cost} ⭐ để đổi vật phẩm này (hiện có ${have} ⭐).`,
+        boughtToast: (name, cost) => `Đã đổi "${name}" (-${cost} ⭐)`,
+        editShopTitle: 'Sửa vật phẩm cửa hàng',
+        deleteShopTitle: 'Xóa vật phẩm?',
+        deleteShopMsg: (name) => `Bạn có chắc muốn xóa "${name}" khỏi cửa hàng?`,
+        filterAll: 'Tất cả',
+        filterPurchases: 'Lịch sử mua',
+        filterActivity: 'Hoạt động',
+        searchPlaceholder: 'Tìm kiếm lịch sử...',
+        historyEmpty: 'Chưa có lịch sử phù hợp.',
+        clearHistory: 'Xóa lịch sử',
+        clearHistoryMsg: 'Xóa toàn bộ nhật ký mua hàng và hoạt động?',
+        settingsLangTitle: 'Ngôn ngữ hiển thị',
+        settingsLangDesc: 'Chuyển đổi tức thời giữa Tiếng Việt và English.',
+        settingsThemeTitle: 'Chủ đề giao diện',
+        settingsThemeDesc: 'Chọn phong cách màu sắc phù hợp với tâm trạng học tập của bạn.',
+        settingsSoundTitle: 'Âm thanh tương tác',
+        settingsSoundDesc: 'Phát tiếng chuông nhẹ khi hết giờ, lật thẻ và quay trúng thưởng.',
+        settingsDataTitle: 'Quản lý dữ liệu',
+        settingsDataDesc: 'Dữ liệu được lưu cục bộ trên trình duyệt. Hỗ trợ cả file backup từ StudyHub gốc.',
+        exportJson: 'Xuất dữ liệu JSON',
+        importJson: 'Nhập dữ liệu JSON',
+        resetAll: 'Xóa toàn bộ dữ liệu',
+        importSuccess: 'Nhập dữ liệu thành công!',
+        importError: 'File JSON không hợp lệ!',
+        resetAllTitle: 'Xóa toàn bộ dữ liệu?',
+        resetAllMsg: 'Tất cả tiến độ, sao, vé quay, cửa hàng và lịch sử sẽ về mặc định. Bạn chắc chứ?',
+        resetAllDone: 'Đã đặt lại toàn bộ dữ liệu.',
+        ticketEarned: 'Chúc mừng +1 giờ học! Bạn nhận được +1 Vé quay 🎟️',
+        streakEarned: (days) => `Streak tăng lên ${days} ngày liên tiếp! 🔥`,
+        starResultToast: (name, delta, note) => `${name}: ${delta >= 0 ? '+' : ''}${delta} ⭐${note ? ` (${note})` : ''}`,
+        modDrain: 'Hao hụt sao -1',
+        modBoost15: 'May mắn ×1.5',
+        modBonus1: 'Thưởng thêm +1',
+        modLuckySafe: 'Ngày may mắn bảo vệ',
+        modRush: (n) => `Star Rush +${n}`,
+        modDouble: '×2',
+        modTriple: '×3',
+        buffActivated: (label) => `Đã kích hoạt: ${label}`,
+        bonusDrawToast: 'Nhận thêm +1 Vé quay 🎟️',
+        normalRewardToast: (name) => `Thưởng thư giãn: ${name} 🎉`,
+        infoTitle: 'Cơ chế StudyHub · trial vers',
+        infoHtml: `
+          <p>Học tập có thưởng giúp bạn duy trì sự tập trung mỗi ngày:</p>
+          <ul>
+            <li><strong>Tích lũy thời gian & Vé quay:</strong> Mỗi <strong>1 giờ học</strong> (đếm tiến hoặc pha Học của Pomodoro) bạn nhận <strong>+1 Vé quay</strong> và ghi vào mục tiêu <strong>100 giờ</strong>.</li>
+            <li><strong>Thanh ngày & Streak:</strong> Thanh hôm nay tối đa <strong>10 giờ</strong> và tự đặt lại qua ngày mới. Học tối thiểu <strong>1 giờ/ngày</strong> để tăng chuỗi Streak.</li>
+            <li><strong>Vòng quay 5×3:</strong> Bấm <em>Chuẩn bị quay</em> (tốn 1 vé) để rút 11 phần thưởng ngẫu nhiên + 1 ô <strong>Lucky Gate</strong>. Loại bỏ 2 ô không thích, bấm <em>Xác nhận</em> để lật thẻ rồi bấm <em>QUAY</em>.</li>
+            <li><strong>Biến số ngẫu nhiên khi nhận Sao:</strong> Bình thường có 5% -1 sao (Star Drain), 10% ×1.5, 15% +1 sao. Khi bật <strong>Ngày may mắn</strong>: không bị trừ sao, tăng lên 20% ×1.5 và 30% +1 sao!</li>
+            <li><strong>Lucky Gate (4×4):</strong> Trúng ô vàng sẽ mở cổng may mắn tối đa <strong>3 lượt</strong> (mỗi lượt tốn 2 ⭐, cho phép số dư âm).</li>
+            <li><strong>Cửa hàng:</strong> Dùng sao tích lũy để đổi những phần thưởng thực tế do chính bạn đặt ra.</li>
+          </ul>
+        `,
+        rewardUnit: (n) => `${n} phần thưởng`,
+        hist: {
+          hour: (h) => `Đạt mốc ${h} giờ học (+1 Vé quay)`,
+          pomoStudy: (m) => `Hoàn thành phiên Pomodoro Học (${m}p)`,
+          pomoBreak: (m) => `Hoàn thành giờ nghỉ Pomodoro (${m}p)`,
+          wheel: (name, extra) => `Vòng quay: ${name}${extra ? ` · ${extra}` : ''}`,
+          lucky: (delta) => `Lucky Gate: ${delta >= 0 ? '+' : ''}${delta} ⭐ (phí ${LUCKY_COST} ⭐)`,
+          buy: (name, cost) => `Đổi "${name}" (-${cost} ⭐)`,
+          streak: (d) => `Đạt chuỗi ${d} ngày học liên tiếp`,
+        },
+        quotes: [
+          { cat: 'Bứt phá', text: 'Cách duy nhất để làm nên những điều vĩ đại là yêu những gì bạn đang làm.', author: 'Steve Jobs' },
+          { cat: 'Tầm nhìn', text: 'Cách tốt nhất để dự đoán tương lai là tự tay tạo ra nó.', author: 'Alan Kay' },
+          { cat: 'Đều đặn', text: 'Bạn không cần phải xuất sắc để bắt đầu, nhưng bạn phải bắt đầu để trở nên xuất sắc.', author: 'Zig Ziglar' },
+          { cat: 'Kiên trì', text: 'Mọi điều tuyệt vời đều bắt đầu từ một bước nhỏ được lặp lại mỗi ngày.', author: 'Robin Sharma' },
+          { cat: 'Hành động', text: 'Khi một việc đủ quan trọng, bạn vẫn sẽ làm ngay cả khi mọi thứ chưa nghiêng về phía mình.', author: 'Elon Musk' },
+          { cat: 'Học hỏi', text: 'Đừng so sánh mình với ai khác. Hãy so sánh với chính bạn của ngày hôm qua.', author: 'Bill Gates' },
+          { cat: 'Tỉnh táo', text: 'Rủi ro lớn nhất là không dám bước đi để thay đổi.', author: 'Mark Zuckerberg' },
+          { cat: 'Niềm tin', text: 'Kỷ luật hôm nay là tự do của ngày mai.', author: 'Khuyết danh' },
+          { cat: 'Bắt đầu', text: 'Tập trung 25 phút ngay bây giờ đáng giá hơn hàng giờ chờ đợi cảm hứng.', author: 'StudyHub' },
+        ],
+      },
+      en: {
+        navStudy: 'Study Hub',
+        navShop: 'Shop',
+        navHistory: 'History',
+        navSettings: 'Settings',
+        themeLabel: 'Theme',
+        themeLight: 'Light',
+        themeDark: 'Dark',
+        themes: {
+          cream: 'Paper Cream',
+          midnight: 'Midnight Slate',
+          matcha: 'Matcha Sage',
+          sakura: 'Sakura Blush',
+          ocean: 'Ocean Breeze',
+          espresso: 'Espresso Gold',
+        },
+        refreshQuote: 'New quote',
+        totalProgress: 'Total Progress',
+        goal100: '100-Hour Goal',
+        todayProgress: "Today's Progress",
+        dailyBarTitle: 'Daily Study Bar',
+        hoursUnit: 'hrs',
+        dailyRemaining: (dur) => `${dur} remaining to reach today's 10-hour cap.`,
+        dailyComplete: "You hit today's maximum 10-hour goal! Incredible 🎉",
+        start: 'Start',
+        pause: 'Pause',
+        reset: 'Reset',
+        statusIdle: 'Study time is tracked in real time.',
+        statusCountupRun: (dur) => `Session running · ${dur}`,
+        statusCountupPaused: (dur) => `Paused · ${dur}`,
+        statusPomoStudy: 'Pomodoro Study session in progress',
+        statusPomoBreak: 'Pomodoro Break in progress',
+        statusPomoReady: 'Ready to start your Pomodoro session.',
+        modeCountup: 'Count Up',
+        modePomodoro: 'Pomodoro',
+        phaseStudy: 'Study',
+        phaseBreak: 'Break',
+        pomoConfig: (s, b) => `${s} / ${b} min`,
+        pomoStudyLabel: 'Study (min)',
+        pomoBreakLabel: 'Break (min)',
+        apply: 'Apply',
+        pomoApplied: (s, b) => `Pomodoro set to ${s} / ${b} min`,
+        pomoInvalid: 'Please enter valid minutes (Study: 1–180, Break: 1–60).',
+        pomoStudyDone: 'Pomodoro study session complete! Time for a break.',
+        pomoBreakDone: 'Break is over! Ready to focus again.',
+        statStars: 'Stars',
+        statTickets: 'Spin Tickets',
+        statToday: 'Today',
+        statStreak: 'Day Streak',
+        statLifetime: 'Total Hours',
+        noEffects: 'No active buffs',
+        buffDouble: '×2 Next Star',
+        buffTriple: '×3 Next Star',
+        buffRush: (n) => `Star Rush (${n} left)`,
+        buffLuckyDay: 'Lucky Day (active)',
+        vaultTitle: 'Reward Vault',
+        mechanicsTip: 'How it works',
+        newRewardPlaceholder: 'New reward name...',
+        add: 'Add',
+        edit: 'Edit',
+        delete: 'Delete',
+        cancel: 'Cancel',
+        save: 'Save',
+        ok: 'OK',
+        gotIt: 'Got it',
+        prepareSpin: 'Prepare Spin',
+        confirm: 'Confirm',
+        spin: 'SPIN',
+        resetWheel: 'Reset Wheel',
+        resumeLucky: 'Reopen Lucky Gate',
+        wheelReady: 'Ready',
+        wheelEliminate: (left) => `Click ${left} tile(s) to remove (except Lucky Gate).`,
+        wheelConfirmReady: '2 tiles removed! Click "Confirm" to flip cards.',
+        wheelRevealing: 'Revealing rewards...',
+        wheelSpinReady: 'Press "SPIN" in the center!',
+        wheelSpinning: 'Spinning...',
+        wheelWon: (name) => `Won: ${name}`,
+        needTicketTitle: 'Ticket Required',
+        needTicketMsg: 'You need 1 spin ticket. Study for 1 hour to earn +1 ticket!',
+        needRewardsMsg: 'Reward Vault needs at least 11 items to build the wheel.',
+        luckyNoRemove: 'Lucky Gate cannot be removed!',
+        luckyMaxRemove: 'Only 2 tiles can be removed. Click "Confirm" or click a faded tile to undo.',
+        luckyCostText: `Cost: ${LUCKY_COST} ⭐ / spin`,
+        luckySpinsLeft: (n) => `${n}/${LUCKY_MAX_SPINS} spins left`,
+        luckyStarsNow: (s) => `Balance: ${s} ⭐`,
+        luckyWonMsg: (delta) => delta > 0 ? `Awesome! You won +${delta} ⭐` : delta < 0 ? `Ouch! You lost ${Math.abs(delta)} ⭐` : 'Break even! No stars changed.',
+        luckyDone: 'All 3 Lucky Gate spins used!',
+        editRewardTitle: 'Edit Reward',
+        deleteRewardTitle: 'Delete Reward?',
+        deleteRewardMsg: (name) => `Are you sure you want to remove "${name}" from the vault?`,
+        minRewardAlert: 'Cannot delete — at least 11 rewards are required.',
+        shopNamePlaceholder: 'Item name...',
+        shopCostPlaceholder: 'Stars',
+        shopInvalid: 'Please enter a valid item name and star cost (> 0).',
+        neverRedeemed: 'Never redeemed',
+        lastRedeemed: (ts) => `Last: ${ts}`,
+        notEnoughStars: 'Not enough stars!',
+        notEnoughStarsMsg: (cost, have) => `You need ${cost} ⭐ to redeem this item (you have ${have} ⭐).`,
+        boughtToast: (name, cost) => `Redeemed "${name}" (-${cost} ⭐)`,
+        editShopTitle: 'Edit Shop Item',
+        deleteShopTitle: 'Delete Item?',
+        deleteShopMsg: (name) => `Are you sure you want to delete "${name}" from the shop?`,
+        filterAll: 'All',
+        filterPurchases: 'Purchases',
+        filterActivity: 'Activity',
+        searchPlaceholder: 'Search history...',
+        historyEmpty: 'No matching history entries yet.',
+        clearHistory: 'Clear History',
+        clearHistoryMsg: 'Clear all purchase and activity logs?',
+        settingsLangTitle: 'Display Language',
+        settingsLangDesc: 'Switch instantly between Vietnamese and English.',
+        settingsThemeTitle: 'Visual Theme',
+        settingsThemeDesc: 'Pick a color palette that suits your study vibe.',
+        settingsSoundTitle: 'Sound Effects',
+        settingsSoundDesc: 'Play gentle chimes for timers, card flips, and wins.',
+        settingsDataTitle: 'Data Backup',
+        settingsDataDesc: 'Stored locally in your browser. Compatible with original StudyHub backups.',
+        exportJson: 'Export JSON',
+        importJson: 'Import JSON',
+        resetAll: 'Reset All Data',
+        importSuccess: 'Data imported successfully!',
+        importError: 'Invalid JSON backup file!',
+        resetAllTitle: 'Reset all data?',
+        resetAllMsg: 'All progress, stars, tickets, shop items, and history will reset to default.',
+        resetAllDone: 'All data has been reset.',
+        ticketEarned: 'Congrats on +1 hour! You earned +1 Spin Ticket 🎟️',
+        streakEarned: (days) => `Streak reached ${days} day(s) in a row! 🔥`,
+        starResultToast: (name, delta, note) => `${name}: ${delta >= 0 ? '+' : ''}${delta} ⭐${note ? ` (${note})` : ''}`,
+        modDrain: 'Star Drain -1',
+        modBoost15: 'Lucky Boost ×1.5',
+        modBonus1: 'Bonus +1',
+        modLuckySafe: 'Lucky Day Shield',
+        modRush: (n) => `Star Rush +${n}`,
+        modDouble: '×2',
+        modTriple: '×3',
+        buffActivated: (label) => `Activated: ${label}`,
+        bonusDrawToast: 'You received +1 Spin Ticket 🎟️',
+        normalRewardToast: (name) => `Enjoy your break: ${name} 🎉`,
+        infoTitle: 'StudyHub · trial vers Mechanics',
+        infoHtml: `
+          <p>Gamified focus tracking designed to keep you consistent:</p>
+          <ul>
+            <li><strong>Study Time & Tickets:</strong> Every <strong>1 hour studied</strong> (Count Up or Pomodoro Study phase) awards <strong>+1 Spin Ticket</strong> and fills your <strong>100-hour goal</strong>.</li>
+            <li><strong>Daily Bar & Streak:</strong> Daily progress caps at <strong>10 hours</strong> and resets automatically each day. Study at least <strong>1 hour/day</strong> to grow your streak.</li>
+            <li><strong>5×3 Reward Wheel:</strong> Click <em>Prepare Spin</em> (1 ticket) to draw 11 random rewards + 1 <strong>Lucky Gate</strong>. Remove 2 tiles, click <em>Confirm</em> to flip, then hit <em>SPIN</em>.</li>
+            <li><strong>Random Star Modifiers:</strong> Normally 5% -1 star (Star Drain), 10% ×1.5, 15% +1 star. With <strong>Lucky Day</strong> active: 0% drain, 20% ×1.5, and 30% +1 star!</li>
+            <li><strong>Lucky Gate (4×4):</strong> Landing on the golden tile unlocks up to <strong>3 bonus spins</strong> (costs 2 ⭐ each, negative balance allowed).</li>
+            <li><strong>Shop:</strong> Redeem your earned stars for real-world treats you customize.</li>
+          </ul>
+        `,
+        rewardUnit: (n) => `${n} rewards`,
+        hist: {
+          hour: (h) => `Reached ${h} study hour(s) (+1 Spin Ticket)`,
+          pomoStudy: (m) => `Completed Pomodoro Study (${m}m)`,
+          pomoBreak: (m) => `Completed Pomodoro Break (${m}m)`,
+          wheel: (name, extra) => `Wheel: ${name}${extra ? ` · ${extra}` : ''}`,
+          lucky: (delta) => `Lucky Gate: ${delta >= 0 ? '+' : ''}${delta} ⭐ (cost ${LUCKY_COST} ⭐)`,
+          buy: (name, cost) => `Redeemed "${name}" (-${cost} ⭐)`,
+          streak: (d) => `Hit a ${d}-day study streak`,
+        },
+        quotes: [
+          { cat: 'Breakthrough', text: 'The only way to do great work is to love what you do.', author: 'Steve Jobs' },
+          { cat: 'Vision', text: 'The best way to predict the future is to invent it.', author: 'Alan Kay' },
+          { cat: 'Consistency', text: "You don't have to be great to start, but you have to start to be great.", author: 'Zig Ziglar' },
+          { cat: 'Persistence', text: 'Every great outcome begins with small steps repeated daily.', author: 'Robin Sharma' },
+          { cat: 'Action', text: 'When something is important enough, you do it even if the odds are not in your favor.', author: 'Elon Musk' },
+          { cat: 'Growth', text: "Don't compare yourself with anyone else. Compare yourself with who you were yesterday.", author: 'Bill Gates' },
+          { cat: 'Courage', text: 'The biggest risk is not taking any risk.', author: 'Mark Zuckerberg' },
+          { cat: 'Belief', text: "Today's discipline builds tomorrow's freedom.", author: 'Unknown' },
+          { cat: 'Start Now', text: 'Twenty-five focused minutes now beats hours waiting for motivation.', author: 'StudyHub' },
+        ],
+      },
+    };
+
+    /* 48 Default Vault Rewards (with bilingual labels + effect types) */
+    const DEFAULT_REWARDS = [
+      { key: 'coffee',        vi: 'Uống cà phê',          en: 'Coffee',            icon: 'cup' },
+      { key: 'snack',         vi: 'Ăn vặt nhẹ',           en: 'Snack',             icon: 'cookie' },
+      { key: 'game10',        vi: 'Chơi game 10p',        en: 'Game 10m',          icon: 'game' },
+      { key: 'game20',        vi: 'Chơi game 20p',        en: 'Game 20m',          icon: 'game' },
+      { key: 'youtube',       vi: 'Xem YouTube',          en: 'YouTube',           icon: 'play' },
+      { key: 'read_book',     vi: 'Đọc sách',             en: 'Read Book',         icon: 'book' },
+      { key: 'walk',          vi: 'Đi dạo',               en: 'Walk',              icon: 'walk' },
+      { key: 'movie_ep',      vi: 'Xem 1 tập phim',       en: 'Movie Episode',     icon: 'film' },
+      { key: 'music',         vi: 'Nghe nhạc',            en: 'Music',             icon: 'music' },
+      { key: 'plus1_star',    vi: '+1 Sao',               en: '+1 Star',           icon: 'star', special: true, effect: { type: 'stars', amount: 1 } },
+      { key: 'plus2_star',    vi: '+2 Sao',               en: '+2 Stars',          icon: 'star', special: true, effect: { type: 'stars', amount: 2 } },
+      { key: 'plus3_star',    vi: '+3 Sao',               en: '+3 Stars',          icon: 'star', special: true, effect: { type: 'stars', amount: 3 } },
+      { key: 'plus5_star',    vi: '+5 Sao',               en: '+5 Stars',          icon: 'star', special: true, effect: { type: 'stars', amount: 5 } },
+      { key: 'random_stars',  vi: 'Sao ngẫu nhiên',       en: 'Random Stars',      icon: 'sparkle', special: true, effect: { type: 'randomStars' } },
+      { key: 'double_next',   vi: '×2 Sao tiếp theo',     en: 'Double Next Star',  icon: 'zap', special: true, effect: { type: 'double' } },
+      { key: 'triple_next',   vi: '×3 Sao tiếp theo',     en: 'Triple Next Star',  icon: 'zap', special: true, effect: { type: 'triple' } },
+      { key: 'star_chest',    vi: 'Rương Sao',            en: 'Star Chest',        icon: 'gift', special: true, effect: { type: 'chest' } },
+      { key: 'star_rush',     vi: 'Star Rush (+3 lượt)',  en: 'Star Rush',         icon: 'flame', special: true, effect: { type: 'rush' } },
+      { key: 'lucky_day',     vi: 'Ngày may mắn',         en: 'Lucky Day',         icon: 'clover', special: true, effect: { type: 'luckyDay' } },
+      { key: 'bonus_draw',    vi: 'Thêm 1 Vé quay',       en: 'Bonus Draw',        icon: 'ticket', special: true, effect: { type: 'ticket' } },
+      { key: 'jackpot_stars', vi: 'Jackpot Sao',          en: 'Jackpot Stars',     icon: 'trophy', special: true, effect: { type: 'jackpot' } },
+      { key: 'stretch',       vi: 'Giãn cơ',              en: 'Stretch',           icon: 'heart' },
+      { key: 'chat',          vi: 'Trò chuyện bạn bè',    en: 'Chat',              icon: 'chat' },
+      { key: 'journal',       vi: 'Viết nhật ký',         en: 'Journal',           icon: 'pen' },
+      { key: 'plant',         vi: 'Chăm cây xanh',        en: 'Plant',             icon: 'leaf' },
+      { key: 'bath',          vi: 'Tắm thư giãn',         en: 'Bath',              icon: 'drop' },
+      { key: 'cake',          vi: 'Ăn bánh ngọt',         en: 'Cake',              icon: 'cookie' },
+      { key: 'tea',           vi: 'Uống trà ấm',          en: 'Tea',               icon: 'cup' },
+      { key: 'photo',         vi: 'Chụp ảnh vui',         en: 'Photo',             icon: 'camera' },
+      { key: 'podcast',       vi: 'Nghe Podcast',         en: 'Podcast',           icon: 'music' },
+      { key: 'puzzle',        vi: 'Giải câu đố',          en: 'Puzzle',            icon: 'sparkle' },
+      { key: 'exercise',      vi: 'Tập thể dục',          en: 'Exercise',          icon: 'zap' },
+      { key: 'brain_game',    vi: 'Trò chơi trí tuệ',     en: 'Brain Game',        icon: 'game' },
+      { key: 'doodle',        vi: 'Vẽ nghuệch ngoạc',     en: 'Doodle',            icon: 'pen' },
+      { key: 'magazine',      vi: 'Đọc tạp chí',          en: 'Magazine',          icon: 'book' },
+      { key: 'sunlight',      vi: 'Tắm nắng nhẹ',         en: 'Sunlight',          icon: 'sun' },
+      { key: 'night_walk',    vi: 'Dạo mát buổi tối',     en: 'Night Walk',        icon: 'moon' },
+      { key: 'hydrate',       vi: 'Uống nước mát',        en: 'Hydrate',           icon: 'drop' },
+      { key: 'chocolate',     vi: 'Ăn sô-cô-la',          en: 'Chocolate',         icon: 'cookie' },
+      { key: 'cozy_socks',    vi: 'Mang tất ấm áp',       en: 'Cozy Socks',        icon: 'heart' },
+      { key: 'candle',        vi: 'Thắp nến thơm',        en: 'Candle',            icon: 'flame' },
+      { key: 'piano',         vi: 'Chơi nhạc cụ',         en: 'Piano',             icon: 'music' },
+      { key: 'notebook',      vi: 'Sắp xếp sổ tay',       en: 'Notebook',          icon: 'book' },
+      { key: 'pen',           vi: 'Chọn bút đẹp',         en: 'Pen',               icon: 'pen' },
+      { key: 'letter',        vi: 'Viết thư/ghi chú',     en: 'Letter',            icon: 'chat' },
+      { key: 'comedy',        vi: 'Xem hài giải trí',     en: 'Comedy',            icon: 'smile' },
+      { key: 'laundry',       vi: 'Giặt đồ gọn gàng',     en: 'Laundry',           icon: 'drop' },
+      { key: 'clean',         vi: 'Dọn bàn học',          en: 'Clean',             icon: 'sparkle' },
+    ];
+
+    const DEFAULT_SHOP = [
+      { key: 'favorite_drink', vi: 'Đồ uống yêu thích',     en: 'Favorite Drink',   cost: 10 },
+      { key: 'snack_treat',    vi: 'Đồ ăn vặt',             en: 'Snack Treat',      cost: 15 },
+      { key: 'eat_out',        vi: 'Ăn ngoài',              en: 'Eat Out',          cost: 25 },
+      { key: 'buy_book',       vi: 'Mua sách',              en: 'Buy a Book',       cost: 50 },
+      { key: 'robot_part',     vi: 'Mua linh kiện robot',   en: 'Robot Component',  cost: 80 },
+      { key: 'mini_tech',      vi: 'Món đồ công nghệ nhỏ',  en: 'Small Tech Gadget',cost: 150 },
+    ];
+
+    /* Minimal crisp inline SVG icon map */
+    const ICON_PATHS = {
+      cup: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>',
+      cookie: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="13" cy="15" r="1"/><circle cx="8.5" cy="15" r="0.8"/>',
+      game: '<rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13" r="1"/>',
+      play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      walk: '<circle cx="13" cy="4" r="2"/><path d="M7 21l3-4 2 2 2-5-3-3 3-3 3 3"/>',
+      film: '<rect x="2" y="3" width="20" height="18" rx="2"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/>',
+      music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M12 8C10 3 6 3 7.5 6.5 8 7.5 10 8 12 8z"/><path d="M12 8c2-5 6-5 4.5-1.5C16 7.5 14 8 12 8z"/>',
+      flame: '<path d="M12 22c4-2 6-5.5 6-9.5 0-3-2-5.5-3.5-7.5-.5 2-1.5 3-2.5 3 0-3-1.5-5-3-6.5C8 4.5 6 7.5 6 12.5 6 16.5 8 20 12 22z"/>',
+      clover: '<circle cx="9" cy="9" r="3.5"/><circle cx="15" cy="9" r="3.5"/><circle cx="9" cy="15" r="3.5"/><circle cx="15" cy="15" r="3.5"/><path d="M12 18v4"/>',
+      ticket: '<path d="M2 9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2 2 2 0 0 0 0 6 2 2 0 0 1-2 2H4a2 2 0 0 1-2-2 2 2 0 0 0 0-6z"/><line x1="9" y1="9" x2="9" y2="15"/>',
+      trophy: '<path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="20" x2="16" y2="20"/>',
+      heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+      chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+      leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>',
+      drop: '<path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.3 0z"/>',
+      camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
+      edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>',
+      x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+      cart: '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+      pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+      refresh: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>',
+    };
+
+    function svgIcon(name, cls = 'icon') {
+      const path = ICON_PATHS[name] || ICON_PATHS.sparkle;
+      return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+    }
+
+    /* ============================================================
+       DATE, TIME & DEFAULT STATE
+       ============================================================ */
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function yesterdayStr() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function uid() {
+      return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+    }
+
+    function getDefaultData() {
+      return {
+        version: 1,
+        lang: 'vi',
+        theme: 'cream',
+        soundEnabled: true,
+        stars: 0,
+        tickets: 0,
+        totalStudySeconds: 0,
+        awardedHours: 0,
+        todayDate: todayStr(),
+        todayStudySeconds: 0,
+        streakDays: 0,
+        lastStreakDate: '',
+        buffs: {
+          doubleNext: false,
+          tripleNext: false,
+          starRushCharges: 0,
+          luckyDay: false,
+        },
+        timer: {
+          mode: 'countup',
+          running: false,
+          startedAt: null,
+          countupElapsed: 0,
+          pomoStudyMin: 25,
+          pomoBreakMin: 5,
+          pomoPhase: 'study',
+          pomoRemaining: 25 * 60,
+        },
+        vault: DEFAULT_REWARDS.map((r) => ({ id: uid(), key: r.key, customName: null, icon: r.icon })),
+        shop: DEFAULT_SHOP.map((s) => ({ id: uid(), key: s.key, customName: null, cost: s.cost, lastRedeemed: null })),
+        history: [],
+        purchaseHistory: [],
+        luckySession: { active: false, spinsUsed: 0 },
+      };
+    }
+
+    let state = loadState();
+    let currentQuoteIdx = 0;
+    let timerInterval = null;
+    let historyFilter = 'all';
+
+    // Ephemeral wheel session state
+    const wheel = {
+      phase: 'idle', // idle | eliminating | readyToReveal | revealing | readyToSpin | spinning | finished
+      slots: [],     // 12 entries: index 0 is Lucky Gate, 1..11 rewards
+      removed: new Set(),
+      winnerIdx: null,
+      revealed: false,
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultData();
+        const parsed = JSON.parse(raw);
+        return mergeWithDefaults(parsed);
+      } catch {
+        return getDefaultData();
+      }
+    }
+
+    function mergeWithDefaults(input) {
+      const def = getDefaultData();
+      const out = {
+        ...def,
+        ...input,
+        buffs: { ...def.buffs, ...(input.buffs || {}) },
+        timer: { ...def.timer, ...(input.timer || {}) },
+        luckySession: { ...def.luckySession, ...(input.luckySession || {}) },
+        vault: Array.isArray(input.vault) && input.vault.length ? input.vault : def.vault,
+        shop: Array.isArray(input.shop) ? input.shop : def.shop,
+        history: Array.isArray(input.history) ? input.history : [],
+        purchaseHistory: Array.isArray(input.purchaseHistory) ? input.purchaseHistory : [],
+      };
+      checkDailyRollover(out);
+      return out;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function checkDailyRollover(target = state) {
+      const today = todayStr();
+      if (target.todayDate !== today) {
+        target.todayDate = today;
+        target.todayStudySeconds = 0;
+        if (target.lastStreakDate && target.lastStreakDate !== yesterdayStr() && target.lastStreakDate !== today) {
+          target.streakDays = 0;
+        }
+      }
+    }
+
+    /* Helpers */
+    function t() { return I18N[state.lang] || I18N.vi; }
+
+    function rewardDisplayName(item) {
+      if (item.customName) return item.customName;
+      const def = DEFAULT_REWARDS.find((r) => r.key === item.key);
+      if (def) return def[state.lang] || def.en;
+      return item.name || item.key || 'Reward';
+    }
+
+    function rewardDef(item) {
+      return DEFAULT_REWARDS.find((r) => r.key === item.key) || null;
+    }
+
+    function shopDisplayName(item) {
+      if (item.customName) return item.customName;
+      const def = DEFAULT_SHOP.find((s) => s.key === item.key);
+      if (def) return def[state.lang] || def.en;
+      return item.name || item.key || 'Item';
+    }
+
+    function formatHMS(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return [h, m, s].map((v) => String(v).padStart(2, '0')).join(':');
+    }
+
+    function formatMS(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatShortDur(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      if (state.lang === 'vi') {
+        return h > 0 ? `${h}h ${String(m).padStart(2, '0')}p` : `${m}p`;
+      }
+      return h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m`;
+    }
+
+    function formatTimestamp(ts) {
+      try {
+        return new Date(ts).toLocaleString(state.lang === 'vi' ? 'vi-VN' : 'en-US', {
+          dateStyle: 'short',
+          timeStyle: 'short',
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    /* ============================================================
+       SOUND (WEB AUDIO API) & CONFETTI
+       ============================================================ */
+    let audioCtx = null;
+    function playTone(freq = 520, duration = 0.08, type = 'sine', vol = 0.05) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = vol;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.stop(audioCtx.currentTime + duration);
+      } catch {}
+    }
+
+    function playFanfare() {
+      if (!state.soundEnabled) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.18, 'triangle', 0.06), i * 85);
+      });
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f59e0b', '#10b981', '#6366f1', '#ec4899', '#38bdf8', '#fbbf24'];
+      const parts = Array.from({ length: 65 }, () => ({
+        x: canvas.width * 0.5 + (Math.random() - 0.5) * 180,
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 11 - 4,
+        g: 0.34,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        life: 85 + Math.random() * 35,
+      }));
+      let frame = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts.forEach((p) => {
+          p.vy += p.g;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.life--;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 40));
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 120 && parts.some((p) => p.life > 0)) {
+          requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ============================================================
+       TOAST & CUSTOM DIALOGS
+       ============================================================ */
+    function showToast(message, kind = 'info') {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${kind}`;
+      el.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(16px)';
+        el.style.transition = '0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function showDialog({ title, bodyHtml = '', message = '', buttons = [] }) {
+      return new Promise((resolve) => {
+        document.getElementById('dialogTitle').textContent = title;
+        const body = document.getElementById('dialogBody');
+        body.innerHTML = bodyHtml || `<p>${escapeHtml(message)}</p>`;
+        const footer = document.getElementById('dialogFooter');
+        footer.innerHTML = '';
+
+        const finish = (val) => {
+          closeModal('dialogModal');
+          resolve(val);
+        };
+
+        document.getElementById('dialogCloseX').onclick = () => finish(null);
+
+        buttons.forEach((btn) => {
+          const el = document.createElement('button');
+          el.className = `btn ${btn.cls || ''}`;
+          el.textContent = btn.label;
+          el.onclick = () => {
+            if (btn.onClick) {
+              const res = btn.onClick(body);
+              if (res === false) return;
+              finish(res);
+            } else {
+              finish(btn.value);
+            }
+          };
+          footer.appendChild(el);
+        });
+
+        openModal('dialogModal');
+        const firstInput = body.querySelector('input');
+        if (firstInput) setTimeout(() => firstInput.focus(), 50);
+      });
+    }
+
+    function alertModal(title, message) {
+      return showDialog({
+        title,
+        message,
+        buttons: [{ label: t().ok, cls: 'btn-primary', value: true }],
+      });
+    }
+
+    function confirmModal(title, message, danger = false) {
+      return showDialog({
+        title,
+        message,
+        buttons: [
+          { label: t().cancel, value: false },
+          { label: danger ? t().delete : t().ok, cls: danger ? 'btn-danger' : 'btn-primary', value: true },
+        ],
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[m]));
+    }
+
+    /* ============================================================
+       HISTORY LOGGING
+       ============================================================ */
+    function pushHistory(kind, payload) {
+      state.history.unshift({ id: uid(), ts: Date.now(), kind, ...payload });
+      if (state.history.length > 300) state.history.length = 300;
+    }
+
+    function pushPurchase(payload) {
+      state.purchaseHistory.unshift({ id: uid(), ts: Date.now(), ...payload });
+      if (state.purchaseHistory.length > 200) state.purchaseHistory.length = 200;
+    }
+
+    function renderHistoryEntryText(entry) {
+      const h = t().hist;
+      if (entry.kind === 'hour') return h.hour(entry.hours);
+      if (entry.kind === 'pomoStudy') return h.pomoStudy(entry.minutes);
+      if (entry.kind === 'pomoBreak') return h.pomoBreak(entry.minutes);
+      if (entry.kind === 'wheel') return h.wheel(entry.customName || lookupRewardName(entry.rewardKey) || entry.text || '', entry.extra || '');
+      if (entry.kind === 'lucky') return h.lucky(entry.delta);
+      if (entry.kind === 'buy') return h.buy(entry.customName || lookupShopName(entry.shopKey) || entry.itemName || '', entry.cost);
+      if (entry.kind === 'streak') return h.streak(entry.days);
+      return entry.text || '';
+    }
+
+    function lookupRewardName(key) {
+      const def = DEFAULT_REWARDS.find((r) => r.key === key);
+      return def ? def[state.lang] : null;
+    }
+    function lookupShopName(key) {
+      const def = DEFAULT_SHOP.find((s) => s.key === key);
+      return def ? def[state.lang] : null;
+    }
+
+    /* ============================================================
+       TIMER & STUDY PROGRESS LOGIC
+       ============================================================ */
+    function addStudySeconds(delta) {
+      if (delta <= 0) return;
+      checkDailyRollover();
+      state.totalStudySeconds += delta;
+      state.todayStudySeconds += delta;
+
+      // Award +1 Spin Ticket for every full hour accumulated
+      const completedHours = Math.floor(state.totalStudySeconds / 3600);
+      if (completedHours > state.awardedHours) {
+        const gained = completedHours - state.awardedHours;
+        state.awardedHours = completedHours;
+        state.tickets += gained;
+        pushHistory('hour', { hours: completedHours });
+        showToast(t().ticketEarned, 'success');
+        playFanfare();
+        fireConfetti();
+      }
+
+      // Update daily streak once user hits >= 1 hour today
+      if (state.todayStudySeconds >= 3600 && state.lastStreakDate !== todayStr()) {
+        if (state.lastStreakDate === yesterdayStr()) {
+          state.streakDays += 1;
+        } else {
+          state.streakDays = 1;
+        }
+        state.lastStreakDate = todayStr();
+        pushHistory('streak', { days: state.streakDays });
+        showToast(t().streakEarned(state.streakDays), 'success');
+      }
+    }
+
+    function syncTimer() {
+      if (!state.timer.running || !state.timer.startedAt) return;
+      const now = Date.now();
+      const delta = Math.floor((now - state.timer.startedAt) / 1000);
+      if (delta <= 0) return;
+
+      if (state.timer.mode === 'countup') {
+        state.timer.countupElapsed += delta;
+        state.timer.startedAt += delta * 1000;
+        addStudySeconds(delta);
+      } else {
+        const consume = Math.min(delta, state.timer.pomoRemaining);
+        state.timer.pomoRemaining -= consume;
+        state.timer.startedAt += consume * 1000;
+        if (state.timer.pomoPhase === 'study') {
+          addStudySeconds(consume);
+        }
+        if (state.timer.pomoRemaining <= 0) {
+          state.timer.running = false;
+          state.timer.startedAt = null;
+          if (state.timer.pomoPhase === 'study') {
+            pushHistory('pomoStudy', { minutes: state.timer.pomoStudyMin });
+            showToast(t().pomoStudyDone, 'success');
+            playFanfare();
+            state.timer.pomoPhase = 'break';
+            state.timer.pomoRemaining = state.timer.pomoBreakMin * 60;
+          } else {
+            pushHistory('pomoBreak', { minutes: state.timer.pomoBreakMin });
+            showToast(t().pomoBreakDone, 'info');
+            playTone(660, 0.25, 'triangle', 0.06);
+            state.timer.pomoPhase = 'study';
+            state.timer.pomoRemaining = state.timer.pomoStudyMin * 60;
+          }
+        }
+      }
+      saveState();
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.timer.running) {
+          syncTimer();
+          renderTimerAndStats();
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      if (state.timer.running) {
+        syncTimer();
+        state.timer.running = false;
+        state.timer.startedAt = null;
+        playTone(360, 0.08);
+      } else {
+        state.timer.running = true;
+        state.timer.startedAt = Date.now();
+        playTone(540, 0.08);
+      }
+      saveState();
+      renderTimerAndStats();
+    }
+
+    function resetTimer() {
+      state.timer.running = false;
+      state.timer.startedAt = null;
+      if (state.timer.mode === 'countup') {
+        state.timer.countupElapsed = 0;
+      } else {
+        state.timer.pomoPhase = 'study';
+        state.timer.pomoRemaining = state.timer.pomoStudyMin * 60;
+      }
+      saveState();
+      renderTimerAndStats();
+      playTone(300, 0.08);
+    }
+
+    function switchTimerMode(mode) {
+      if (state.timer.mode === mode) return;
+      syncTimer();
+      state.timer.running = false;
+      state.timer.startedAt = null;
+      state.timer.mode = mode;
+      if (mode === 'pomodoro') {
+        state.timer.pomoPhase = 'study';
+        state.timer.pomoRemaining = state.timer.pomoStudyMin * 60;
+      }
+      saveState();
+      renderTimerAndStats();
+    }
+
+    /* ============================================================
+       STAR REWARD ENGINE (WITH REAL LUCKY DAY BUFF)
+       ============================================================ */
+    function awardStarsWithModifiers(baseAmount, sourceLabel) {
+      let amount = baseAmount;
+      const notes = [];
+
+      // 1. Multipliers
+      if (state.buffs.doubleNext) {
+        amount *= 2;
+        state.buffs.doubleNext = false;
+        notes.push(t().modDouble);
+      }
+      if (state.buffs.tripleNext) {
+        amount *= 3;
+        state.buffs.tripleNext = false;
+        notes.push(t().modTriple);
+      }
+
+      // 2. Star Rush (+1 per remaining charge)
+      if (state.buffs.starRushCharges > 0) {
+        amount += 1;
+        state.buffs.starRushCharges -= 1;
+        notes.push(t().modRush(1));
+      }
+
+      // 3. Random Modifier (Lucky Day actually boosts odds and prevents Star Drain!)
+      const roll = Math.random();
+      if (state.buffs.luckyDay) {
+        if (roll < 0.20) {
+          amount = Math.round(amount * 1.5);
+          notes.push(t().modBoost15);
+        } else if (roll < 0.50) {
+          amount += 1;
+          notes.push(t().modBonus1);
+        } else {
+          notes.push(t().modLuckySafe);
+        }
+      } else {
+        if (roll < 0.05) {
+          amount -= 1;
+          notes.push(t().modDrain);
+        } else if (roll < 0.15) {
+          amount = Math.round(amount * 1.5);
+          notes.push(t().modBoost15);
+        } else if (roll < 0.30) {
+          amount += 1;
+          notes.push(t().modBonus1);
+        }
+      }
+
+      state.stars += amount;
+      return { amount, note: notes.join(' · ') };
+    }
+
+    /* ============================================================
+       REWARD WHEEL LOGIC
+       ============================================================ */
+    // Grid layout: 5 cols x 3 rows
+    // Indices 0..11 map around perimeter:
+    // Row 0: 0, 1, 2, 3, 4
+    // Row 1: 11, [spacer], [SPIN], [spacer], 5
+    // Row 2: 10, 9, 8, 7, 6
+    const WHEEL_LAYOUT = [
+      { type: 'cell', idx: 0 }, { type: 'cell', idx: 1 }, { type: 'cell', idx: 2 }, { type: 'cell', idx: 3 }, { type: 'cell', idx: 4 },
+      { type: 'cell', idx: 11 }, { type: 'spacer' }, { type: 'center' }, { type: 'spacer' }, { type: 'cell', idx: 5 },
+      { type: 'cell', idx: 10 }, { type: 'cell', idx: 9 }, { type: 'cell', idx: 8 }, { type: 'cell', idx: 7 }, { type: 'cell', idx: 6 },
+    ];
+
+    function sampleRandom(arr, count) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    async function prepareWheel() {
+      if (wheel.phase === 'spinning' || wheel.phase === 'revealing') return;
+      if (state.vault.length < 11) {
+        return alertModal(t().vaultTitle, t().needRewardsMsg);
+      }
+      if (state.tickets < 1) {
+        return alertModal(t().needTicketTitle, t().needTicketMsg);
+      }
+      state.tickets -= 1;
+      saveState();
+
+      const picks = sampleRandom(state.vault, 11);
+      wheel.slots = [{ isLucky: true, key: 'lucky_gate', icon: 'clover' }, ...picks];
+      wheel.removed = new Set();
+      wheel.winnerIdx = null;
+      wheel.revealed = false;
+      wheel.phase = 'eliminating';
+      playTone(460, 0.1);
+      renderTimerAndStats();
+      renderWheel();
+    }
+
+    function onWheelCellClick(idx) {
+      if (wheel.phase !== 'eliminating' && wheel.phase !== 'readyToReveal') return;
+      if (idx === 0) {
+        showToast(t().luckyNoRemove, 'warning');
+        return;
+      }
+      if (wheel.removed.has(idx)) {
+        wheel.removed.delete(idx);
+        wheel.phase = 'eliminating';
+        playTone(380, 0.06);
+      } else {
+        if (wheel.removed.size >= 2) {
+          showToast(t().luckyMaxRemove, 'warning');
+          return;
+        }
+        wheel.removed.add(idx);
+        playTone(280, 0.07);
+        wheel.phase = wheel.removed.size === 2 ? 'readyToReveal' : 'eliminating';
+      }
+      renderWheel();
+    }
+
+    function confirmReveal() {
+      if (wheel.phase !== 'readyToReveal') return;
+      wheel.phase = 'revealing';
+      const remaining = [];
+      for (let i = 0; i < 12; i++) {
+        if (!wheel.removed.has(i)) remaining.push(i);
+      }
+      let pos = 0;
+      renderWheel();
+      const iv = setInterval(() => {
+        if (pos >= remaining.length) {
+          clearInterval(iv);
+          wheel.revealed = true;
+          wheel.phase = 'readyToSpin';
+          renderWheel();
+          playTone(620, 0.12);
+          return;
+        }
+        const idx = remaining[pos];
+        const cell = document.querySelector(`.wheel-cell[data-idx="${idx}"]`);
+        if (cell) {
+          cell.classList.add('flipping');
+          const item = wheel.slots[idx];
+          const label = item.isLucky ? 'Lucky Gate' : rewardDisplayName(item);
+          setTimeout(() => {
+            cell.innerHTML = `${svgIcon(item.icon || 'sparkle', 'icon icon-lg')}<div class="cell-label">${escapeHtml(label)}</div>`;
+          }, 160);
+          playTone(400 + pos * 28, 0.05);
+        }
+        pos++;
+      }, 210);
+    }
+
+    function spinWheel() {
+      if (wheel.phase !== 'readyToSpin') return;
+      wheel.phase = 'spinning';
+      wheel.winnerIdx = null;
+      const pool = [];
+      for (let i = 0; i < 12; i++) {
+        if (!wheel.removed.has(i)) pool.push(i);
+      }
+
+      // 10% chance for Lucky Gate if present (slightly boosted to 14% during Lucky Day)
+      let targetIdx;
+      const luckyChance = state.buffs.luckyDay ? 0.14 : 0.10;
+      if (pool.includes(0) && Math.random() < luckyChance) {
+        targetIdx = 0;
+      } else {
+        const nonLucky = pool.filter((i) => i !== 0);
+        targetIdx = nonLucky[Math.floor(Math.random() * nonLucky.length)];
+      }
+
+      const targetPos = pool.indexOf(targetIdx);
+      const totalSteps = pool.length * 5 + targetPos;
+      let step = 0;
+      let delay = 52;
+
+      function tick() {
+        document.querySelectorAll('.wheel-cell.highlight').forEach((el) => el.classList.remove('highlight'));
+        const activeIdx = pool[step % pool.length];
+        const el = document.querySelector(`.wheel-cell[data-idx="${activeIdx}"]`);
+        if (el) el.classList.add('highlight');
+        playTone(320 + (step % 6) * 30, 0.04, 'sine', 0.03);
+
+        if (step >= totalSteps) {
+          if (el) {
+            el.classList.remove('highlight');
+            el.classList.add('winner');
+          }
+          wheel.winnerIdx = targetIdx;
+          wheel.phase = 'finished';
+          setTimeout(() => handleWheelWinner(wheel.slots[targetIdx]), 320);
+          return;
+        }
+        step++;
+        const progress = step / totalSteps;
+        delay = progress > 0.72 ? delay * 1.13 : progress > 0.5 ? delay * 1.04 : 52;
+        setTimeout(tick, Math.min(delay, 380));
+      }
+
+      updateWheelStatus();
+      tick();
+    }
+
+    function handleWheelWinner(item) {
+      // Clear Lucky Day at the conclusion of this spin (after it influenced odds/modifiers)
+      const hadLuckyDay = state.buffs.luckyDay;
+
+      if (item.isLucky) {
+        if (hadLuckyDay) state.buffs.luckyDay = false;
+        state.luckySession = { active: true, spinsUsed: 0 };
+        saveState();
+        playFanfare();
+        fireConfetti();
+        renderTimerAndStats();
+        renderWheel();
+        openLuckyGate();
+        return;
+      }
+
+      const def = rewardDef(item);
+      const label = rewardDisplayName(item);
+      let extraLog = '';
+
+      if (def && def.effect) {
+        const eff = def.effect;
+        if (eff.type === 'stars') {
+          const res = awardStarsWithModifiers(eff.amount, label);
+          extraLog = `${res.amount >= 0 ? '+' : ''}${res.amount} ⭐${res.note ? ` (${res.note})` : ''}`;
+          showToast(t().starResultToast(label, res.amount, res.note), 'success');
+        } else if (eff.type === 'randomStars') {
+          const base = Math.floor(Math.random() * 5) + 1;
+          const res = awardStarsWithModifiers(base, label);
+          extraLog = `${res.amount >= 0 ? '+' : ''}${res.amount} ⭐`;
+          showToast(t().starResultToast(label, res.amount, res.note), 'success');
+        } else if (eff.type === 'chest') {
+          const choices = [2, 3, 5, 8];
+          const base = choices[Math.floor(Math.random() * choices.length)];
+          const res = awardStarsWithModifiers(base, label);
+          extraLog = `${res.amount >= 0 ? '+' : ''}${res.amount} ⭐`;
+          showToast(t().starResultToast(label, res.amount, res.note), 'success');
+        } else if (eff.type === 'jackpot') {
+          const base = Math.floor(Math.random() * 11) + 10; // 10-20
+          const res = awardStarsWithModifiers(base, label);
+          extraLog = `${res.amount >= 0 ? '+' : ''}${res.amount} ⭐`;
+          showToast(t().starResultToast(label, res.amount, res.note), 'success');
+        } else if (eff.type === 'double') {
+          state.buffs.doubleNext = true;
+          extraLog = t().buffDouble;
+          showToast(t().buffActivated(t().buffDouble), 'success');
+        } else if (eff.type === 'triple') {
+          state.buffs.tripleNext = true;
+          extraLog = t().buffTriple;
+          showToast(t().buffActivated(t().buffTriple), 'success');
+        } else if (eff.type === 'rush') {
+          state.buffs.starRushCharges += 3;
+          extraLog = t().buffRush(state.buffs.starRushCharges);
+          showToast(t().buffActivated(extraLog), 'success');
+        } else if (eff.type === 'luckyDay') {
+          state.buffs.luckyDay = true;
+          extraLog = t().buffLuckyDay;
+          showToast(t().buffActivated(t().buffLuckyDay), 'success');
+        } else if (eff.type === 'ticket') {
+          state.tickets += 1;
+          extraLog = '+1 🎟️';
+          showToast(t().bonusDrawToast, 'success');
+        }
+        // Only clear Lucky Day if this spin didn't just activate a fresh Lucky Day
+        if (hadLuckyDay && eff.type !== 'luckyDay') {
+          state.buffs.luckyDay = false;
+        }
+      } else {
+        if (hadLuckyDay) state.buffs.luckyDay = false;
+        showToast(t().normalRewardToast(label), 'success');
+      }
+
+      pushHistory('wheel', {
+        rewardKey: item.customName ? null : item.key,
+        customName: item.customName || null,
+        extra: extraLog,
+      });
+
+      saveState();
+      playFanfare();
+      fireConfetti();
+      renderTimerAndStats();
+      renderWheel();
+    }
+
+    function resetWheel() {
+      wheel.phase = 'idle';
+      wheel.slots = [];
+      wheel.removed = new Set();
+      wheel.winnerIdx = null;
+      wheel.revealed = false;
+      renderWheel();
+    }
+
+    /* ============================================================
+       LUCKY GATE 4x4 POPUP
+       ============================================================ */
+    function buildLuckyGrid() {
+      const grid = document.getElementById('luckyGrid');
+      grid.innerHTML = '';
+      // Symmetrical 4x4 perimeter around 2x2 SPIN button (10 outcome cells, 2 empty bottom-center slots)
+      const items = [
+        { v: 45,  r: 1, c: 1, i: 0 },
+        { v: 10,  r: 1, c: 2, i: 1 },
+        { v: 5,   r: 1, c: 3, i: 2 },
+        { v: 1,   r: 1, c: 4, i: 3 },
+        { v: 0,   r: 2, c: 4, i: 4 },
+        { v: -2,  r: 3, c: 4, i: 5 },
+        { v: -6,  r: 4, c: 4, i: 6 },
+        { v: -12, r: 4, c: 1, i: 7 },
+        { v: -20, r: 3, c: 1, i: 8 },
+        { v: -30, r: 2, c: 1, i: 9 },
+      ];
+      items.forEach((it) => {
+        const cell = document.createElement('div');
+        cell.className = `lucky-cell ${it.v > 0 ? 'pos' : it.v < 0 ? 'neg' : 'zero'}`;
+        cell.style.gridRow = it.r;
+        cell.style.gridColumn = it.c;
+        cell.dataset.lidx = it.i;
+        cell.dataset.val = it.v;
+        cell.textContent = it.v > 0 ? `+${it.v}` : String(it.v);
+        grid.appendChild(cell);
+      });
+      const center = document.createElement('div');
+      center.className = 'lucky-center';
+      center.innerHTML = `<button class="lucky-spin-btn" id="luckySpinBtn">${svgIcon('refresh', 'icon')}<span>${t().spin}</span></button>`;
+      grid.appendChild(center);
+      document.getElementById('luckySpinBtn').onclick = spinLuckyGate;
+    }
+
+    function openLuckyGate() {
+      buildLuckyGrid();
+      document.getElementById('luckyResult').textContent = '';
+      updateLuckyMeta();
+      openModal('luckyModal');
+    }
+
+    function updateLuckyMeta() {
+      const left = Math.max(0, LUCKY_MAX_SPINS - state.luckySession.spinsUsed);
+      document.getElementById('luckyCostText').textContent = t().luckyCostText;
+      document.getElementById('luckySpinsLeft').textContent = t().luckySpinsLeft(left);
+      document.getElementById('luckyStarsNow').textContent = t().luckyStarsNow(state.stars);
+      const btn = document.getElementById('luckySpinBtn');
+      if (btn) btn.disabled = left <= 0;
+    }
+
+    function spinLuckyGate() {
+      if (state.luckySession.spinsUsed >= LUCKY_MAX_SPINS) return;
+      const btn = document.getElementById('luckySpinBtn');
+      btn.disabled = true;
+
+      state.stars -= LUCKY_COST;
+      state.luckySession.spinsUsed += 1;
+      saveState();
+      renderTimerAndStats();
+      updateLuckyMeta();
+
+      const cells = Array.from(document.querySelectorAll('#luckyGrid .lucky-cell'));
+      const targetPos = Math.floor(Math.random() * cells.length);
+      const totalSteps = cells.length * 4 + targetPos;
+      let step = 0;
+      let delay = 55;
+
+      function tick() {
+        cells.forEach((c) => c.classList.remove('highlight'));
+        const cur = cells[step % cells.length];
+        cur.classList.add('highlight');
+        playTone(360 + (step % 5) * 40, 0.04, 'sine', 0.03);
+
+        if (step >= totalSteps) {
+          const delta = Number(cur.dataset.val);
+          state.stars += delta;
+          pushHistory('lucky', { delta });
+
+          const resEl = document.getElementById('luckyResult');
+          resEl.textContent = t().luckyWonMsg(delta);
+          resEl.style.color = delta > 0 ? 'var(--success)' : delta < 0 ? 'var(--danger)' : 'var(--text-muted)';
+
+          if (delta > 0) {
+            playFanfare();
+            if (delta >= 10) fireConfetti();
+          } else {
+            playTone(210, 0.18, 'sawtooth', 0.04);
+          }
+
+          if (state.luckySession.spinsUsed >= LUCKY_MAX_SPINS) {
+            state.luckySession.active = false;
+            resEl.textContent += ` · ${t().luckyDone}`;
+            setTimeout(() => closeModal('luckyModal'), 1500);
+          } else {
+            btn.disabled = false;
+          }
+
+          saveState();
+          renderTimerAndStats();
+          updateLuckyMeta();
+          renderWheel();
+          return;
+        }
+        step++;
+        delay = step > totalSteps * 0.7 ? delay * 1.12 : 55;
+        setTimeout(tick, Math.min(delay, 320));
+      }
+      tick();
+    }
+
+    /* ============================================================
+       RENDERING
+       ============================================================ */
+    function applyThemeAndLang() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('lang', state.lang);
+
+      // Update static data-i18n labels
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const val = t()[key];
+        if (typeof val === 'string') el.textContent = val;
+      });
+
+      // Placeholders & titles
+      document.getElementById('refreshQuoteBtn').title = t().refreshQuote;
+      document.getElementById('vaultInfoBtn').title = t().mechanicsTip;
+      document.getElementById('newRewardName').placeholder = t().newRewardPlaceholder;
+      document.getElementById('shopItemName').placeholder = t().shopNamePlaceholder;
+      document.getElementById('shopItemCost').placeholder = t().shopCostPlaceholder;
+      document.getElementById('historySearch').placeholder = t().searchPlaceholder;
+      document.getElementById('infoModalBody').innerHTML = t().infoHtml;
+      document.getElementById('soundToggle').checked = !!state.soundEnabled;
+
+      // Active lang buttons
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.lang === state.lang);
+      });
+
+      // Theme name & swatches
+      const curThemeName = t().themes[state.theme] || state.theme;
+      document.getElementById('sidebarThemeName').textContent = curThemeName;
+
+      const swatchRow = document.getElementById('sidebarSwatches');
+      swatchRow.innerHTML = THEMES.map((th) => `
+        <button class="swatch-btn ${th.id === state.theme ? 'active' : ''}"
+                data-theme-pick="${th.id}"
+                title="${escapeHtml(t().themes[th.id])}"
+                style="background:${th.swatch}">
+          <span class="swatch-inner" style="background:${th.dot}"></span>
+        </button>
+      `).join('');
+
+      const gallery = document.getElementById('themeGallery');
+      gallery.innerHTML = THEMES.map((th) => `
+        <button class="theme-card ${th.id === state.theme ? 'active' : ''}" data-theme-pick="${th.id}">
+          <span class="theme-preview" style="background:${th.swatch}">
+            <span class="theme-preview-dot" style="background:${th.dot}"></span>
+          </span>
+          <span>
+            <span class="theme-card-name" style="display:block">${escapeHtml(t().themes[th.id])}</span>
+            <span class="theme-card-tag">${th.type === 'dark' ? t().themeDark : t().themeLight}</span>
+          </span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+        btn.onclick = () => {
+          state.theme = btn.dataset.themePick;
+          saveState();
+          applyThemeAndLang();
+          playTone(500, 0.05);
+        };
+      });
+
+      renderQuote();
+      renderTimerAndStats();
+      renderVault();
+      renderWheel();
+      renderShop();
+      renderHistory();
+    }
+
+    function renderQuote() {
+      const list = t().quotes;
+      const q = list[currentQuoteIdx % list.length];
+      document.getElementById('quoteCategory').textContent = q.cat;
+      document.getElementById('quoteText').textContent = `“${q.text}”`;
+      document.getElementById('quoteAuthor').textContent = `— ${q.author}`;
+    }
+
+    function renderTimerAndStats() {
+      checkDailyRollover();
+      const totalHoursFloat = state.totalStudySeconds / 3600;
+      const pct100 = Math.min(100, (totalHoursFloat / GOAL_HOURS) * 100);
+      document.getElementById('hoursDisplay').textContent = `${totalHoursFloat.toFixed(1)} / ${GOAL_HOURS} ${t().hoursUnit}`;
+
+      const fill = document.getElementById('progressFill');
+      fill.style.width = `${pct100}%`;
+      if (pct100 < 20) fill.style.background = 'linear-gradient(90deg, #ff7a59, #ffb04c)';
+      else if (pct100 < 40) fill.style.background = 'linear-gradient(90deg, #facc15, #f59e0b)';
+      else if (pct100 < 60) fill.style.background = 'linear-gradient(90deg, #f59e0b, #f97316)';
+      else fill.style.background = 'linear-gradient(90deg, #22c55e, #16a34a)';
+
+      // Daily bar
+      const dailyPct = Math.min(100, (state.todayStudySeconds / MAX_DAILY_SECONDS) * 100);
+      document.getElementById('dailyProgressText').textContent = `${formatShortDur(state.todayStudySeconds)} / 10 ${t().hoursUnit}`;
+      document.getElementById('dailyProgressFill').style.width = `${dailyPct}%`;
+      const rem = Math.max(0, MAX_DAILY_SECONDS - state.todayStudySeconds);
+      document.getElementById('dailyProgressHint').textContent = rem > 0 ? t().dailyRemaining(formatShortDur(rem)) : t().dailyComplete;
+
+      // Timer display
+      const displayEl = document.getElementById('timerDisplay');
+      const statusEl = document.getElementById('sessionStatusText');
+      if (state.timer.mode === 'countup') {
+        displayEl.textContent = formatHMS(state.timer.countupElapsed);
+        if (state.timer.running) statusEl.textContent = t().statusCountupRun(formatShortDur(state.timer.countupElapsed));
+        else if (state.timer.countupElapsed > 0) statusEl.textContent = t().statusCountupPaused(formatShortDur(state.timer.countupElapsed));
+        else statusEl.textContent = t().statusIdle;
+      } else {
+        displayEl.textContent = formatMS(state.timer.pomoRemaining);
+        if (state.timer.running) statusEl.textContent = state.timer.pomoPhase === 'study' ? t().statusPomoStudy : t().statusPomoBreak;
+        else statusEl.textContent = t().statusPomoReady;
+      }
+
+      // Toggle button
+      document.getElementById('timerToggleIcon').innerHTML = state.timer.running ? svgIcon('pause', 'icon icon-sm') : svgIcon('play', 'icon icon-sm');
+      document.getElementById('timerToggleText').textContent = state.timer.running ? t().pause : t().start;
+
+      // Radio & phase
+      document.querySelectorAll('input[name="timerMode"]').forEach((r) => {
+        r.checked = r.value === state.timer.mode;
+      });
+      const phaseEl = document.getElementById('phaseLabel');
+      phaseEl.textContent = state.timer.pomoPhase === 'study' ? t().phaseStudy : t().phaseBreak;
+      phaseEl.classList.toggle('break', state.timer.pomoPhase === 'break');
+      document.getElementById('pomodoroConfig').textContent = t().pomoConfig(state.timer.pomoStudyMin, state.timer.pomoBreakMin);
+      document.getElementById('pomodoroSettings').classList.toggle('show', state.timer.mode === 'pomodoro');
+      document.getElementById('pomodoroStudy').value = state.timer.pomoStudyMin;
+      document.getElementById('pomodoroBreak').value = state.timer.pomoBreakMin;
+
+      // Stats
+      document.getElementById('starDisplay').textContent = state.stars;
+      document.getElementById('topStarsBadge').textContent = `⭐ ${state.stars}`;
+      document.getElementById('shopStarsBadge').textContent = `⭐ ${state.stars}`;
+      document.getElementById('ticketDisplay').textContent = state.tickets;
+      document.getElementById('todayStudyDisplay').textContent = formatShortDur(state.todayStudySeconds);
+      document.getElementById('streakDaysDisplay').textContent = state.streakDays;
+      document.getElementById('lifetimeHoursDisplay').textContent = Math.floor(state.totalStudySeconds / 3600);
+
+      // Active buffs
+      const buffsEl = document.getElementById('activeEffects');
+      const pills = [];
+      if (state.buffs.doubleNext) pills.push(`<span class="buff-tag">⚡ ${escapeHtml(t().buffDouble)}</span>`);
+      if (state.buffs.tripleNext) pills.push(`<span class="buff-tag">⚡ ${escapeHtml(t().buffTriple)}</span>`);
+      if (state.buffs.starRushCharges > 0) pills.push(`<span class="buff-tag">🔥 ${escapeHtml(t().buffRush(state.buffs.starRushCharges))}</span>`);
+      if (state.buffs.luckyDay) pills.push(`<span class="buff-tag">🍀 ${escapeHtml(t().buffLuckyDay)}</span>`);
+      buffsEl.innerHTML = pills.length ? pills.join('') : `<span>${escapeHtml(t().noEffects)}</span>`;
+
+      // Resume Lucky Gate button if session is pending
+      document.getElementById('resumeLuckyBtn').style.display = state.luckySession.active ? 'inline-flex' : 'none';
+    }
+
+    function renderVault() {
+      document.getElementById('vaultCount').textContent = `(${state.vault.length})`;
+      const pool = document.getElementById('rewardPoolList');
+      pool.innerHTML = '';
+      state.vault.forEach((item) => {
+        const def = rewardDef(item);
+        const tag = document.createElement('span');
+        tag.className = `reward-tag ${def && def.special ? 'special' : ''}`;
+        const label = rewardDisplayName(item);
+        tag.innerHTML = `
+          <span>${escapeHtml(label)}</span>
+          <button class="tag-action" title="${t().edit}" aria-label="${t().edit}">${svgIcon('edit', 'icon icon-sm')}</button>
+          <button class="tag-action" title="${t().delete}" aria-label="${t().delete}">${svgIcon('x', 'icon icon-sm')}</button>
+        `;
+        const [editBtn, delBtn] = tag.querySelectorAll('.tag-action');
+        editBtn.onclick = () => editReward(item.id);
+        delBtn.onclick = () => deleteReward(item.id);
+        pool.appendChild(tag);
+      });
+    }
+
+    function updateWheelStatus() {
+      const st = document.getElementById('wheelStatus');
+      if (wheel.phase === 'idle') st.textContent = t().wheelReady;
+      else if (wheel.phase === 'eliminating') st.textContent = t().wheelEliminate(2 - wheel.removed.size);
+      else if (wheel.phase === 'readyToReveal') st.textContent = t().wheelConfirmReady;
+      else if (wheel.phase === 'revealing') st.textContent = t().wheelRevealing;
+      else if (wheel.phase === 'readyToSpin') st.textContent = t().wheelSpinReady;
+      else if (wheel.phase === 'spinning') st.textContent = t().wheelSpinning;
+      else if (wheel.phase === 'finished' && wheel.winnerIdx !== null) {
+        const w = wheel.slots[wheel.winnerIdx];
+        st.textContent = t().wheelWon(w.isLucky ? 'Lucky Gate' : rewardDisplayName(w));
+      }
+      document.getElementById('confirmRevealBtn').disabled = wheel.phase !== 'readyToReveal';
+    }
+
+    function renderWheel() {
+      const grid = document.getElementById('wheelGrid');
+      grid.innerHTML = '';
+
+      WHEEL_LAYOUT.forEach((slot) => {
+        if (slot.type === 'spacer') {
+          const sp = document.createElement('div');
+          sp.className = 'wheel-spacer';
+          grid.appendChild(sp);
+          return;
+        }
+        if (slot.type === 'center') {
+          const wrap = document.createElement('div');
+          wrap.className = 'wheel-center-wrap';
+          const disabled = wheel.phase !== 'readyToSpin';
+          wrap.innerHTML = `<button class="spin-center-btn" id="spinCenterBtn" ${disabled ? 'disabled' : ''}>${svgIcon('refresh', 'icon')}<span>${t().spin}</span></button>`;
+          wrap.querySelector('button').onclick = spinWheel;
+          grid.appendChild(wrap);
+          return;
+        }
+
+        const idx = slot.idx;
+        const cell = document.createElement('div');
+        cell.className = 'wheel-cell';
+        cell.dataset.idx = idx;
+        if (idx === 0) {
+          cell.classList.add('jackpot');
+          cell.title = 'Lucky Gate';
+        }
+        if (wheel.removed.has(idx)) cell.classList.add('fade-out');
+        if (wheel.phase === 'eliminating' && idx !== 0 && !wheel.removed.has(idx)) cell.classList.add('eliminating');
+        if (wheel.winnerIdx === idx) cell.classList.add('winner');
+
+        const item = wheel.slots[idx];
+        if (wheel.revealed && item && !wheel.removed.has(idx)) {
+          const label = item.isLucky ? 'Lucky Gate' : rewardDisplayName(item);
+          cell.innerHTML = `${svgIcon(item.icon || 'sparkle', 'icon icon-lg')}<div class="cell-label">${escapeHtml(label)}</div>`;
+        } else {
+          cell.innerHTML = `<div class="cell-q">?</div>`;
+        }
+
+        cell.onclick = () => onWheelCellClick(idx);
+        grid.appendChild(cell);
+      });
+
+      updateWheelStatus();
+    }
+
+    function renderShop() {
+      const list = document.getElementById('shopList');
+      list.innerHTML = '';
+      if (!state.shop.length) {
+        list.innerHTML = `<div class="empty-state">${escapeHtml(t().historyEmpty)}</div>`;
+        return;
+      }
+      state.shop.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'shop-row';
+        const name = shopDisplayName(item);
+        const last = item.lastRedeemed ? t().lastRedeemed(formatTimestamp(item.lastRedeemed)) : t().neverRedeemed;
+        row.innerHTML = `
+          <div class="shop-info">
+            <div class="shop-name">${escapeHtml(name)}</div>
+            <div class="shop-meta">
+              <span class="star-cost">⭐ ${item.cost}</span>
+              <span>${escapeHtml(last)}</span>
+            </div>
+          </div>
+          <div class="shop-actions">
+            <button class="btn btn-primary btn-sm" title="${escapeHtml(name)}">${svgIcon('cart', 'icon icon-sm')}</button>
+            <button class="btn btn-icon" title="${t().edit}">${svgIcon('edit', 'icon icon-sm')}</button>
+            <button class="btn btn-icon" title="${t().delete}">${svgIcon('x', 'icon icon-sm')}</button>
+          </div>
+        `;
+        const [buyBtn, editBtn, delBtn] = row.querySelectorAll('button');
+        buyBtn.onclick = () => buyShopItem(item.id);
+        editBtn.onclick = () => editShopItem(item.id);
+        delBtn.onclick = () => deleteShopItem(item.id);
+        list.appendChild(row);
+      });
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('historyList');
+      const query = (document.getElementById('historySearch').value || '').trim().toLowerCase();
+      let html = '';
+
+      const showPurchases = historyFilter === 'all' || historyFilter === 'purchases';
+      const showActivity = historyFilter === 'all' || historyFilter === 'activity';
+
+      const purchases = showPurchases
+        ? state.purchaseHistory.slice(0, 30).filter((e) => !query || renderHistoryEntryText(e).toLowerCase().includes(query))
+        : [];
+      const activities = showActivity
+        ? state.history.slice(0, 50).filter((e) => !query || renderHistoryEntryText(e).toLowerCase().includes(query))
+        : [];
+
+      if (purchases.length) {
+        html += `<div class="history-group-title">${escapeHtml(t().filterPurchases)}</div>`;
+        html += purchases.map((e) => `
+          <div class="history-item">
+            <span>🛍️ ${escapeHtml(renderHistoryEntryText(e))}</span>
+            <span class="history-time">${escapeHtml(formatTimestamp(e.ts))}</span>
+          </div>
+        `).join('');
+      }
+      if (activities.length) {
+        html += `<div class="history-group-title">${escapeHtml(t().filterActivity)}</div>`;
+        html += activities.map((e) => `
+          <div class="history-item">
+            <span>${escapeHtml(renderHistoryEntryText(e))}</span>
+            <span class="history-time">${escapeHtml(formatTimestamp(e.ts))}</span>
+          </div>
+        `).join('');
+      }
+      box.innerHTML = html || `<div class="empty-state">${escapeHtml(t().historyEmpty)}</div>`;
+    }
+
+    /* ============================================================
+       CRUD ACTIONS (VAULT & SHOP)
+       ============================================================ */
+    function addReward() {
+      const inp = document.getElementById('newRewardName');
+      const name = inp.value.trim();
+      if (!name) return;
+      state.vault.push({ id: uid(), key: null, customName: name, icon: 'sparkle' });
+      inp.value = '';
+      saveState();
+      renderVault();
+      playTone(540, 0.06);
+    }
+
+    async function editReward(id) {
+      const item = state.vault.find((r) => r.id === id);
+      if (!item) return;
+      const current = rewardDisplayName(item);
+      const res = await showDialog({
+        title: t().editRewardTitle,
+        bodyHtml: `<input class="input" style="width:100%" id="dlgEditReward" value="${escapeHtml(current)}" />`,
+        buttons: [
+          { label: t().cancel, value: null },
+          { label: t().save, cls: 'btn-primary', onClick: (body) => body.querySelector('#dlgEditReward').value.trim() || false },
+        ],
+      });
+      if (res) {
+        item.customName = res;
+        saveState();
+        renderVault();
+      }
+    }
+
+    async function deleteReward(id) {
+      if (state.vault.length <= 11) {
+        return alertModal(t().vaultTitle, t().minRewardAlert);
+      }
+      const item = state.vault.find((r) => r.id === id);
+      if (!item) return;
+      const ok = await confirmModal(t().deleteRewardTitle, t().deleteRewardMsg(rewardDisplayName(item)), true);
+      if (!ok) return;
+      state.vault = state.vault.filter((r) => r.id !== id);
+      saveState();
+      renderVault();
+    }
+
+    function addShopItem() {
+      const nameEl = document.getElementById('shopItemName');
+      const costEl = document.getElementById('shopItemCost');
+      const name = nameEl.value.trim();
+      const cost = parseInt(costEl.value, 10);
+      if (!name || !cost || cost <= 0) {
+        return alertModal(t().navShop, t().shopInvalid);
+      }
+      state.shop.push({ id: uid(), key: null, customName: name, cost, lastRedeemed: null });
+      nameEl.value = '';
+      costEl.value = '';
+      saveState();
+      renderShop();
+      playTone(540, 0.06);
+    }
+
+    async function buyShopItem(id) {
+      const item = state.shop.find((s) => s.id === id);
+      if (!item) return;
+      const name = shopDisplayName(item);
+      if (state.stars < item.cost) {
+        return alertModal(t().notEnoughStars, t().notEnoughStarsMsg(item.cost, state.stars));
+      }
+      state.stars -= item.cost;
+      item.lastRedeemed = Date.now();
+      const logData = { kind: 'buy', shopKey: item.customName ? null : item.key, customName: item.customName || null, cost: item.cost };
+      pushPurchase(logData);
+      pushHistory('buy', logData);
+      saveState();
+      renderTimerAndStats();
+      renderShop();
+      renderHistory();
+      showToast(t().boughtToast(name, item.cost), 'success');
+      playFanfare();
+      fireConfetti();
+    }
+
+    async function editShopItem(id) {
+      const item = state.shop.find((s) => s.id === id);
+      if (!item) return;
+      const res = await showDialog({
+        title: t().editShopTitle,
+        bodyHtml: `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <input class="input" id="dlgShopName" value="${escapeHtml(shopDisplayName(item))}" placeholder="${t().shopNamePlaceholder}" />
+            <input class="input" type="number" min="1" id="dlgShopCost" value="${item.cost}" placeholder="${t().shopCostPlaceholder}" />
+          </div>
+        `,
+        buttons: [
+          { label: t().cancel, value: null },
+          {
+            label: t().save,
+            cls: 'btn-primary',
+            onClick: (body) => {
+              const name = body.querySelector('#dlgShopName').value.trim();
+              const cost = parseInt(body.querySelector('#dlgShopCost').value, 10);
+              if (!name || !cost || cost <= 0) return false;
+              return { name, cost };
+            },
+          },
+        ],
+      });
+      if (res) {
+        item.customName = res.name;
+        item.cost = res.cost;
+        saveState();
+        renderShop();
+      }
+    }
+
+    async function deleteShopItem(id) {
+      const item = state.shop.find((s) => s.id === id);
+      if (!item) return;
+      const ok = await confirmModal(t().deleteShopTitle, t().deleteShopMsg(shopDisplayName(item)), true);
+      if (!ok) return;
+      state.shop = state.shop.filter((s) => s.id !== id);
+      saveState();
+      renderShop();
+    }
+
+    /* ============================================================
+       IMPORT / EXPORT (SUPPORTS ORIGINAL STUDYHUB JSON TOO)
+       ============================================================ */
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'trial_vers_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJsonFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || typeof parsed !== 'object') throw new Error('bad');
+          // Map original StudyHub rewardRouletteData shape if detected
+          if (parsed.rewards && !parsed.vault && Array.isArray(parsed.rewards)) {
+            const converted = getDefaultData();
+            converted.stars = Number(parsed.stars) || 0;
+            converted.tickets = Number(parsed.tickets) || 0;
+            converted.totalStudySeconds = Number(parsed.totalStudySeconds) || 0;
+            converted.awardedHours = Math.floor(converted.totalStudySeconds / 3600);
+            converted.todayStudySeconds = Number(parsed.todayStudySeconds) || 0;
+            converted.streakDays = Number(parsed.streakDays) || 0;
+            converted.buffs.doubleNext = !!parsed.doubleNext;
+            converted.buffs.tripleNext = !!parsed.tripleNext;
+            converted.buffs.starRushCharges = Number(parsed.starRushCharges || parsed.starRush) || 0;
+            converted.buffs.luckyDay = !!parsed.luckyDay;
+            converted.vault = parsed.rewards.map((name) => {
+              const s = typeof name === 'string' ? name : name.name;
+              const matched = DEFAULT_REWARDS.find((r) => r.en.toLowerCase() === String(s).toLowerCase());
+              return matched
+                ? { id: uid(), key: matched.key, customName: null, icon: matched.icon }
+                : { id: uid(), key: null, customName: String(s), icon: 'sparkle' };
+            });
+            if (Array.isArray(parsed.shop)) {
+              converted.shop = parsed.shop.map((it) => ({
+                id: uid(),
+                key: null,
+                customName: String(it.name || 'Item'),
+                cost: Math.max(1, Number(it.cost) || 10),
+                lastRedeemed: it.lastRedeemed ? new Date(it.lastRedeemed).getTime() || null : null,
+              }));
+            }
+            state = converted;
+          } else {
+            state = mergeWithDefaults(parsed);
+          }
+          saveState();
+          applyThemeAndLang();
+          showToast(t().importSuccess, 'success');
+        } catch {
+          alertModal(t().navSettings, t().importError);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ============================================================
+       EVENT WIRING
+       ============================================================ */
+    function init() {
+      // Navigation
+      document.querySelectorAll('.sidebar-item[data-page]').forEach((btn) => {
+        btn.onclick = () => {
+          const target = btn.dataset.page;
+          document.querySelectorAll('.sidebar-item').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === `page-${target}`));
+        };
+      });
+
+      // Language buttons (sidebar & settings)
+      document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+        btn.onclick = () => {
+          state.lang = btn.dataset.lang;
+          saveState();
+          applyThemeAndLang();
+          playTone(580, 0.05);
+        };
+      });
+
+      // Quote refresh
+      document.getElementById('refreshQuoteBtn').onclick = () => {
+        const len = t().quotes.length;
+        let next = currentQuoteIdx;
+        while (next === currentQuoteIdx && len > 1) {
+          next = Math.floor(Math.random() * len);
+        }
+        currentQuoteIdx = next;
+        renderQuote();
+        playTone(500, 0.05);
+      };
+
+      // Timer controls
+      document.getElementById('timerToggleBtn').onclick = toggleTimer;
+      document.getElementById('timerResetBtn').onclick = resetTimer;
+      document.querySelectorAll('input[name="timerMode"]').forEach((r) => {
+        r.onchange = () => switchTimerMode(r.value);
+      });
+      document.getElementById('applyPomodoroBtn').onclick = () => {
+        const s = parseInt(document.getElementById('pomodoroStudy').value, 10);
+        const b = parseInt(document.getElementById('pomodoroBreak').value, 10);
+        if (!s || !b || s < 1 || s > 180 || b < 1 || b > 60) {
+          return alertModal(t().modePomodoro, t().pomoInvalid);
+        }
+        state.timer.pomoStudyMin = s;
+        state.timer.pomoBreakMin = b;
+        state.timer.running = false;
+        state.timer.startedAt = null;
+        state.timer.pomoPhase = 'study';
+        state.timer.pomoRemaining = s * 60;
+        saveState();
+        renderTimerAndStats();
+        showToast(t().pomoApplied(s, b), 'success');
+      };
+
+      // Vault collapse & add
+      const vaultToggle = document.getElementById('vaultToggle');
+      vaultToggle.onclick = () => {
+        const open = vaultToggle.classList.toggle('open');
+        vaultToggle.setAttribute('aria-expanded', String(open));
+        document.getElementById('vaultContent').classList.toggle('open', open);
+      };
+      document.getElementById('vaultInfoBtn').onclick = () => openModal('infoModal');
+      document.getElementById('addRewardBtn').onclick = addReward;
+      document.getElementById('newRewardName').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addReward();
+      });
+
+      // Wheel
+      document.getElementById('prepareWheelBtn').onclick = prepareWheel;
+      document.getElementById('confirmRevealBtn').onclick = confirmReveal;
+      document.getElementById('resetWheelBtn').onclick = resetWheel;
+      document.getElementById('resumeLuckyBtn').onclick = openLuckyGate;
+      document.getElementById('closeLuckyBtn').onclick = () => closeModal('luckyModal');
+
+      // Shop
+      document.getElementById('addShopItemBtn').onclick = addShopItem;
+      document.getElementById('shopItemCost').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addShopItem();
+      });
+
+      // History
+      document.querySelectorAll('.filter-pill').forEach((p) => {
+        p.onclick = () => {
+          historyFilter = p.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach((x) => x.classList.toggle('active', x === p));
+          renderHistory();
+        };
+      });
+      document.getElementById('historySearch').addEventListener('input', renderHistory);
+      document.getElementById('clearHistoryBtn').onclick = async () => {
+        const ok = await confirmModal(t().clearHistory, t().clearHistoryMsg, true);
+        if (!ok) return;
+        state.history = [];
+        state.purchaseHistory = [];
+        saveState();
+        renderHistory();
+      };
+
+      // Settings
+      document.getElementById('soundToggle').onchange = (e) => {
+        state.soundEnabled = e.target.checked;
+        saveState();
+        if (state.soundEnabled) playTone(560, 0.08);
+      };
+      document.getElementById('exportBtn').onclick = exportJson;
+      document.getElementById('importBtn').onclick = () => document.getElementById('importFileInput').click();
+      document.getElementById('importFileInput').onchange = (e) => {
+        const file = e.target.files[0];
+        if (file) importJsonFile(file);
+        e.target.value = '';
+      };
+      document.getElementById('resetBtn').onclick = async () => {
+        const ok = await confirmModal(t().resetAllTitle, t().resetAllMsg, true);
+        if (!ok) return;
+        const keepLang = state.lang;
+        const keepTheme = state.theme;
+        state = getDefaultData();
+        state.lang = keepLang;
+        state.theme = keepTheme;
+        resetWheel();
+        saveState();
+        applyThemeAndLang();
+        showToast(t().resetAllDone, 'info');
+      };
+
+      // Close modal helpers
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.onclick = () => closeModal(btn.dataset.close);
+      });
+      ['infoModal', 'dialogModal'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      // Space shortcut to toggle timer (when not typing or in modal)
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(document.activeElement.tagName)) {
+          if (!document.querySelector('.modal-overlay.open')) {
+            e.preventDefault();
+            toggleTimer();
+          }
+        }
+      });
+
+      window.addEventListener('beforeunload', () => {
+        syncTimer();
+        saveState();
+      });
+
+      // Catch up if timer was running across page reload
+      if (state.timer.running) syncTimer();
+      currentQuoteIdx = Math.floor(Math.random() * I18N[state.lang].quotes.length);
+      applyThemeAndLang();
+      startTimerLoop();
+    }
+
+    init();
+  </script>
+</body>
+</html>
